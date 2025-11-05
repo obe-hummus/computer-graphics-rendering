@@ -1,0 +1,8 @@
+# ignore local system files
+.DS_Store
+.vscode
+
+# ignore build files
+*.o
+*.out
+app

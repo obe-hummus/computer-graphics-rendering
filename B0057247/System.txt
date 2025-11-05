@@ -1,0 +1,2 @@
+macOS Sequoia Version 15.2
+Apple clang version 16.0.0 (clang-1600.0.26.6)

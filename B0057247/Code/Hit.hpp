@@ -1,0 +1,22 @@
+#pragma once
+#include <string>
+#include <vector>
+
+#include "Ray.hpp"
+#include "SceneObject.hpp"
+
+class Shape;
+
+class Hit : public SceneObject {
+ public:
+  std::string name;
+  Ray the_ray;
+  const Shape* the_shape;
+  std::vector<double> intersection_point;
+  double distance_along_ray;
+  std::vector<double> surface_normal;
+
+  Hit(const std::string& name_, const Ray& ray_, const Shape* shape_);
+
+  void print() const override;
+};

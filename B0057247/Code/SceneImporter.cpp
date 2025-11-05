@@ -1,0 +1,302 @@
+#include "SceneImporter.hpp"
+
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <vector>
+
+#include "Camera.hpp"
+#include "Cube.hpp"
+#include "Cylinder.hpp"
+#include "Plane.hpp"
+#include "PointLight.hpp"
+#include "Ray.hpp"
+#include "Sphere.hpp"
+
+namespace {
+// Helper: trim whitespace from both ends
+std::string trim(const std::string& s) {
+  auto start = s.find_first_not_of(" \t\r\n");
+  if (start == std::string::npos) return "";
+  auto end = s.find_last_not_of(" \t\r\n");
+  return s.substr(start, end - start + 1);
+}
+
+std::vector<double> parse_array(const std::string& first_line, std::ifstream& file) {
+  std::vector<double> values;
+  std::string content = trim(first_line);
+
+  std::string next_line;
+
+  // keep reading until we find the closing bracket ']'
+  while (content.find(']') == std::string::npos && std::getline(file, next_line)) {
+    content += next_line;
+  }
+
+  // remove [ and ]
+  size_t start = content.find('[');
+  size_t end = content.find(']');
+  if (start != std::string::npos && end != std::string::npos && end > start) {
+    std::string inside = content.substr(start + 1, end - start - 1);
+
+    std::stringstream ss(inside);
+    std::string num;
+
+    while (std::getline(ss, num, ',')) {
+      num = trim(num);
+      if (!num.empty()) {
+        try {
+          values.push_back(std::stod(num));
+        } catch (const std::invalid_argument&) {
+          std::cerr << "⚠️ Warning: could not parse '" << num << "' as double.\n";
+        }
+      }
+    }
+  }
+
+  return values;
+}
+}  // namespace
+
+bool load_scene_from_file(const std::string& filename,
+                          std::vector<std::shared_ptr<SceneObject>>& scene_objects) {
+  std::ifstream file(filename);
+  if (!file.is_open()) {
+    std::cerr << "Error: Could not open file " << filename << "\n";
+    return false;
+  }
+
+  std::string line;
+
+  // Skip opening '['
+  while (std::getline(file, line)) {
+    line = trim(line);
+    if (line.empty()) continue;
+    if (line == "[") break;
+  }
+
+  // Temporary fields
+  std::string current_type;
+  std::string current_name;
+  int resolution_x = 0;
+  int resolution_y = 0;
+  double radiant_intensity = 0.0;
+  double focal_length = 0.0;
+  double sensor_width = 0.0;
+  double sensor_height = 0.0;
+  std::vector<double> location;
+  std::vector<double> translation;
+  std::vector<double> rotation_euler;
+  std::vector<double> scale;
+
+  // ✅ new camera fields
+  std::string sensor_fit;
+  double fov_x_rad = 0.0;
+  double fov_y_rad = 0.0;
+  double shift_x = 0.0;
+  double shift_y = 0.0;
+  double clip_start = 0.0;
+  double clip_end = 0.0;
+  std::array<std::array<double, 4>, 4> matrix_world{};
+  bool matrix_world_pending = false;
+  int matrix_row_index = 0;
+
+  int next_shape_id = 1;
+
+  while (std::getline(file, line)) {
+    line = trim(line);
+    if (line.empty()) continue;
+
+    // Skip closing bracket of the main array
+    if (line == "]" || line == "],") continue;
+
+    // Detect type
+    if (line.find("\"type\"") != std::string::npos) {
+      auto pos = line.find(":");
+      current_type = trim(line.substr(pos + 1));
+      current_type.erase(std::remove(current_type.begin(), current_type.end(), '\"'),
+                         current_type.end());
+      current_type.erase(std::remove(current_type.begin(), current_type.end(), ','),
+                         current_type.end());
+    }
+    // Detect name
+    else if (line.find("\"name\"") != std::string::npos) {
+      auto pos = line.find(":");
+      current_name = trim(line.substr(pos + 1));
+      current_name.erase(std::remove(current_name.begin(), current_name.end(), '\"'),
+                         current_name.end());
+      current_name.erase(std::remove(current_name.begin(), current_name.end(), ','),
+                         current_name.end());
+    }
+    // SPHERE
+    else if (current_type == "SPHERE") {
+      if (line.find("\"translation\"") != std::string::npos) {
+        translation = parse_array(line, file);
+      } else if (line.find("\"rotation_euler\"") != std::string::npos) {
+        rotation_euler = parse_array(line, file);
+      } else if (line.find("\"scale\"") != std::string::npos) {
+        // auto pos = line.find(":");
+        scale = parse_array(line, file);
+      }
+    }
+    // CYLINDER
+    else if (current_type == "CYLINDER") {
+      if (line.find("\"translation\"") != std::string::npos) {
+        translation = parse_array(line, file);
+      } else if (line.find("\"rotation_euler\"") != std::string::npos) {
+        rotation_euler = parse_array(line, file);
+      } else if (line.find("\"scale\"") != std::string::npos) {
+        // auto pos = line.find(":");
+        scale = parse_array(line, file);
+      }
+    }
+    // PLANE
+    else if (current_type == "PLANE") {
+      if (line.find("\"translation\"") != std::string::npos) {
+        translation = parse_array(line, file);
+      } else if (line.find("\"rotation_euler\"") != std::string::npos) {
+        rotation_euler = parse_array(line, file);
+      } else if (line.find("\"scale\"") != std::string::npos) {
+        // auto pos = line.find(":");
+        scale = parse_array(line, file);
+      }
+    }
+    // CUBE
+    else if (current_type == "CUBE") {
+      if (line.find("\"translation\"") != std::string::npos) {
+        translation = parse_array(line, file);
+      } else if (line.find("\"rotation_euler\"") != std::string::npos) {
+        rotation_euler = parse_array(line, file);
+      } else if (line.find("\"scale\"") != std::string::npos) {
+        // auto pos = line.find(":");
+        scale = parse_array(line, file);
+      }
+    }
+    // POINT_LIGHT
+    else if (current_type == "POINT_LIGHT") {
+      if (line.find("\"location\"") != std::string::npos) {
+        location = parse_array(line, file);
+      } else if (line.find("\"radiant_intensity\"") != std::string::npos) {
+        auto pos = line.find(":");
+        radiant_intensity = std::stod(trim(line.substr(pos + 1)));
+      }
+    }
+    // CAMERA
+    else if (current_type == "CAMERA") {
+      if (line.find("\"translation\"") != std::string::npos) {
+        translation = parse_array(line, file);
+      } else if (line.find("\"rotation_euler\"") != std::string::npos) {
+        rotation_euler = parse_array(line, file);
+      } else if (line.find("\"focal_length\"") != std::string::npos) {
+        auto pos = line.find(":");
+        focal_length = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"sensor_width\"") != std::string::npos) {
+        auto pos = line.find(":");
+        sensor_width = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"sensor_height\"") != std::string::npos) {
+        auto pos = line.find(":");
+        sensor_height = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"resolution_x\"") != std::string::npos) {
+        auto pos = line.find(":");
+        resolution_x = std::stoi(trim(line.substr(pos + 1)));
+      } else if (line.find("\"resolution_y\"") != std::string::npos) {
+        auto pos = line.find(":");
+        resolution_y = std::stoi(trim(line.substr(pos + 1)));
+      }  // ✅ parse new camera fields
+      else if (line.find("\"sensor_fit\"") != std::string::npos) {
+        auto pos = line.find(":");
+        sensor_fit = trim(line.substr(pos + 1));
+        sensor_fit.erase(std::remove(sensor_fit.begin(), sensor_fit.end(), '\"'), sensor_fit.end());
+        sensor_fit.erase(std::remove(sensor_fit.begin(), sensor_fit.end(), ','), sensor_fit.end());
+      } else if (line.find("\"fov_x_rad\"") != std::string::npos) {
+        auto pos = line.find(":");
+        fov_x_rad = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"fov_y_rad\"") != std::string::npos) {
+        auto pos = line.find(":");
+        fov_y_rad = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"shift_x\"") != std::string::npos) {
+        auto pos = line.find(":");
+        shift_x = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"shift_y\"") != std::string::npos) {
+        auto pos = line.find(":");
+        shift_y = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"clip_start\"") != std::string::npos) {
+        auto pos = line.find(":");
+        clip_start = std::stod(trim(line.substr(pos + 1)));
+      } else if (line.find("\"clip_end\"") != std::string::npos) {
+        auto pos = line.find(":");
+        clip_end = std::stod(trim(line.substr(pos + 1)));
+      }
+
+      // ✅ begin reading matrix_world
+      else if (line.find("\"matrix_world\"") != std::string::npos) {
+        matrix_world_pending = true;
+        matrix_row_index = 0;
+      } else if (matrix_world_pending) {
+        if (line.find("[") != std::string::npos) {
+          auto row_values = parse_array(line, file);
+          if (row_values.size() == 4 && matrix_row_index < 4) {
+            for (int i = 0; i < 4; i++) matrix_world[matrix_row_index][i] = row_values[i];
+            matrix_row_index++;
+          }
+        }
+        if (line.find("]") != std::string::npos && matrix_row_index >= 4) {
+          matrix_world_pending = false;
+        }
+      }
+    }
+
+    // End of object
+    if (line == "}" || line == "},") {
+      if (!current_type.empty() && !current_name.empty()) {
+        if (current_type == "SPHERE") {
+          scene_objects.push_back(std::make_shared<Sphere>(current_name, next_shape_id++,
+                                                           translation, rotation_euler, scale));
+        } else if (current_type == "CYLINDER") {
+          scene_objects.push_back(std::make_shared<Cylinder>(current_name, next_shape_id++,
+                                                             translation, rotation_euler, scale));
+        } else if (current_type == "PLANE") {
+          scene_objects.push_back(std::make_shared<Plane>(current_name, next_shape_id++,
+                                                          translation, rotation_euler, scale));
+        } else if (current_type == "CUBE") {
+          scene_objects.push_back(std::make_shared<Cube>(current_name, next_shape_id++, translation,
+                                                         rotation_euler, scale));
+        } else if (current_type == "CAMERA") {
+          std::cout << "Creating object: CAMERA" << std::endl;
+          scene_objects.push_back(std::make_shared<Camera>(
+              current_name, translation, rotation_euler, focal_length, sensor_width, sensor_height,
+              resolution_x, resolution_y, sensor_fit, fov_x_rad, fov_y_rad, shift_x, shift_y,
+              clip_start, clip_end, matrix_world));
+          std::cout << "Created object: CAMERA" << std::endl;
+        } else if (current_type == "POINT_LIGHT") {
+          scene_objects.push_back(
+              std::make_shared<PointLight>(current_name, location, radiant_intensity));
+        }
+
+        // Reset fields
+        current_type.clear();
+        current_name.clear();
+        location.clear();
+        translation.clear();
+        rotation_euler.clear();
+        scale.clear();
+        radiant_intensity = focal_length = sensor_width = sensor_height = 0.0;
+        resolution_x = resolution_y = 0;
+        sensor_fit.clear();
+        fov_x_rad = fov_y_rad = shift_x = shift_y = 0.0;
+        clip_start = clip_end = 0.0;
+        matrix_world = {};
+      }
+    }
+  }
+
+  if (scene_objects.empty()) {
+    std::cout << "⚠️ No objects found in the scene.\n";
+  } else {
+    std::cout << "✅ Scene loaded successfully. Objects: " << scene_objects.size() << "\n";
+  }
+
+  return true;
+}

@@ -1,0 +1,30 @@
+#pragma once
+#include <string>
+
+#include "AABB.hpp"
+#include "Hit.hpp"
+#include "SceneObject.hpp"
+#include "Transforms.hpp"
+
+class Shape : public SceneObject {
+ public:
+  // set to agree with blender's canonical extent
+  static constexpr double CANONICAL_EXTENT = 1.0;
+  std::string name;
+  std::string type;
+  int id;
+  std::vector<double> translation = {0.0, 0.0, 0.0};
+  std::vector<double> rotation_euler = {0.0, 0.0, 0.0};  // euler rotation in radians
+  std::vector<double> scale = {1.0, 1.0, 1.0};           // renamed from scale to avoid name clash
+  Transform transform;
+
+  Shape(const std::string& name_, const std::string& type_, int id_,
+        const std::vector<double>& translation_, const std::vector<double>& rotation_euler_,
+        const std::vector<double>& scale_);
+
+  virtual bool intersect(Hit& hit) const = 0;
+
+  virtual AABB bounding_box() const = 0;
+
+  virtual void print() const = 0;
+};

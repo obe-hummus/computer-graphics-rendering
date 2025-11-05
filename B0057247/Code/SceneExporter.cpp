@@ -1,0 +1,171 @@
+#include "SceneExporter.hpp"
+
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "Camera.hpp"
+#include "Cube.hpp"
+#include "Cylinder.hpp"
+#include "Plane.hpp"
+#include "PointLight.hpp"
+#include "Ray.hpp"
+#include "Sphere.hpp"
+
+// === Helper functions ===
+namespace {
+// Convert vector<double> to JSON array string
+std::string vec_to_json(const std::vector<double>& v) {
+  std::ostringstream oss;
+  oss << "[";
+  for (size_t i = 0; i < v.size(); ++i) {
+    oss << v[i];
+    if (i + 1 < v.size()) oss << ", ";
+  }
+  oss << "]";
+  return oss.str();
+}
+
+// Convert vector<vector<double>> to JSON array-of-arrays
+// std::string vec2d_to_json(const std::vector<std::vector<double>>& vv) {
+//   std::ostringstream oss;
+//   oss << "[\n";
+//   for (size_t i = 0; i < vv.size(); ++i) {
+//     oss << "    " << vec_to_json(vv[i]);
+//     if (i + 1 < vv.size()) oss << ",";
+//     oss << "\n";
+//   }
+//   oss << "  ]";
+//   return oss.str();
+// }
+
+// Convert 4x4 matrix (std::array<std::array<double, 4>, 4>) to JSON
+std::string matrix_to_json(const std::array<std::array<double, 4>, 4>& mat) {
+  std::ostringstream oss;
+  oss << "[\n";
+  for (size_t r = 0; r < 4; ++r) {
+    oss << "    [";
+    for (size_t c = 0; c < 4; ++c) {
+      oss << mat[r][c];
+      if (c + 1 < 4) oss << ", ";
+    }
+    oss << "]";
+    if (r + 1 < 4) oss << ",";
+    oss << "\n";
+  }
+  oss << "  ]";
+  return oss.str();
+}
+
+// Write a single key/value pair
+template <typename T>
+void write_kv(std::ofstream& out, const std::string& key, const T& value, bool comma = true) {
+  out << "  \"" << key << "\": " << value;
+  if (comma) out << ",";
+  out << "\n";
+}
+
+// Write a key/array pair
+void write_array(std::ofstream& out, const std::string& key, const std::vector<double>& arr,
+                 bool comma = true) {
+  out << "  \"" << key << "\": " << vec_to_json(arr);
+  if (comma) out << ",";
+  out << "\n";
+}
+}  // namespace
+
+// === Main export function ===
+bool export_scene_to_file(const std::string& filename,
+                          const std::vector<std::shared_ptr<SceneObject>>& scene_objects) {
+  std::ofstream out(filename);
+  if (!out.is_open()) {
+    std::cerr << "❌ Error: could not open file for writing: " << filename << "\n";
+    return false;
+  }
+
+  out << std::fixed << std::setprecision(6);
+  out << "[\n";
+
+  for (size_t i = 0; i < scene_objects.size(); ++i) {
+    const auto& obj = scene_objects[i];
+    out << "{\n";
+
+    // Detect type via RTTI (dynamic_cast)
+    if (auto sphere = std::dynamic_pointer_cast<Sphere>(obj)) {
+      write_kv(out, "type", "\"SPHERE\"");
+      write_kv(out, "name", "\"" + sphere->name + "\"");
+      write_array(out, "translation", sphere->translation);
+      write_array(out, "rotation_euler", sphere->rotation_euler);
+      write_array(out, "scale", sphere->scale, false);
+    } else if (auto cylinder = std::dynamic_pointer_cast<Cylinder>(obj)) {
+      write_kv(out, "type", "\"CYLINDER\"");
+      write_kv(out, "name", "\"" + cylinder->name + "\"");
+      write_array(out, "translation", cylinder->translation);
+      write_array(out, "rotation_euler", cylinder->rotation_euler);
+      write_array(out, "scale", cylinder->scale, false);
+    } else if (auto plane = std::dynamic_pointer_cast<Plane>(obj)) {
+      write_kv(out, "type", "\"PLANE\"");
+      write_kv(out, "name", "\"" + plane->name + "\"");
+      write_array(out, "translation", plane->translation);
+      write_array(out, "rotation_euler", plane->rotation_euler);
+      write_array(out, "scale", plane->scale, false);
+    } else if (auto cube = std::dynamic_pointer_cast<Cube>(obj)) {
+      write_kv(out, "type", "\"CUBE\"");
+      write_kv(out, "name", "\"" + cube->name + "\"");
+      write_array(out, "translation", cube->translation);
+      write_array(out, "rotation_euler", cube->rotation_euler);
+      write_array(out, "scale", cube->scale, false);
+    } else if (auto pl = std::dynamic_pointer_cast<PointLight>(obj)) {
+      write_kv(out, "type", "\"POINT_LIGHT\"");
+      write_kv(out, "name", "\"" + pl->name + "\"");
+      write_array(out, "location", pl->location);
+      write_kv(out, "radiant_intensity", pl->radiant_intensity, false);
+    } else if (auto cam = std::dynamic_pointer_cast<Camera>(obj)) {
+      write_kv(out, "type", "\"CAMERA\"");
+      write_kv(out, "name", "\"" + cam->name + "\"");
+      write_array(out, "translation", cam->translation);
+      write_array(out, "rotation_euler", cam->rotation_euler);
+
+      // Existing
+      write_kv(out, "focal_length", cam->focal_length);
+      write_kv(out, "sensor_width", cam->sensor_width);
+      write_kv(out, "sensor_height", cam->sensor_height);
+      write_kv(out, "resolution_x", cam->resolution_x);
+      write_kv(out, "resolution_y", cam->resolution_y);
+
+      // ✅ Added Blender-accurate projection fields
+      write_kv(out, "sensor_fit", "\"" + cam->sensor_fit + "\"");
+      write_kv(out, "fov_x_rad", cam->fov_x_rad);
+      write_kv(out, "fov_y_rad", cam->fov_y_rad);
+      write_kv(out, "shift_x", cam->shift_x);
+      write_kv(out, "shift_y", cam->shift_y);
+      write_kv(out, "clip_start", cam->clip_start);
+      write_kv(out, "clip_end", cam->clip_end);
+
+      // ✅ Added matrix_world
+      out << "  \"matrix_world\": " << matrix_to_json(cam->matrix_world) << "\n";
+    } else if (auto ray = std::dynamic_pointer_cast<Ray>(obj)) {
+      {
+        write_kv(out, "type", "\"RAY\"");
+        write_kv(out, "name", "\"" + ray->name + "\"");
+        write_array(out, "origin", ray->origin);
+        write_array(out, "direction", ray->direction, false);
+      }
+    }
+
+    out << "}";
+    if (i + 1 < scene_objects.size()) out << ",";
+    out << "\n";
+  }
+
+  out << "]\n";
+  out.close();
+
+  std::cout << "✅ Scene exported successfully to " << filename << " (" << scene_objects.size()
+            << " objects)\n";
+  return true;
+}
