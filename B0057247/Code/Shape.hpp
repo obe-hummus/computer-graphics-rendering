@@ -3,6 +3,7 @@
 
 #include "AABB.hpp"
 #include "Hit.hpp"
+#include "Material.hpp"
 #include "SceneObject.hpp"
 #include "Transforms.hpp"
 
@@ -17,6 +18,7 @@ class Shape : public SceneObject {
   std::vector<double> rotation_euler = {0.0, 0.0, 0.0};  // euler rotation in radians
   std::vector<double> scale = {1.0, 1.0, 1.0};           // renamed from scale to avoid name clash
   Transform transform;
+  Material material;
 
   Shape(const std::string& name_, const std::string& type_, int id_,
         const std::vector<double>& translation_, const std::vector<double>& rotation_euler_,
