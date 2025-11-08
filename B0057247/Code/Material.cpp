@@ -1,0 +1,17 @@
+#include "Material.hpp"
+
+Material::Material(const std::string& name_, const std::vector<double>& base_color_,
+                   const std::vector<double>& specular_color_, double specular_,
+                   double specular_mix_, double roughness_, double metallic_, double ior_,
+                   double alpha_, const std::string& texture_, const std::string& model_)
+    : name(name_),
+      base_color(base_color_),
+      specular_color(specular_color_),
+      specular(specular_),
+      specular_mix(specular_mix_),
+      roughness(roughness_),
+      metallic(metallic_),
+      ior(ior_),
+      alpha(alpha_),
+      texture(texture_),
+      model(model_) {}
