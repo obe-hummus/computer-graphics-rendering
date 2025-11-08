@@ -21,6 +21,8 @@ class Material {
   inline double kd() const { return 1.0 - specular_mix; }
   inline double ks() const { return specular_mix; }
 
+  Material();
+
   Material(const std::string& name_, const std::vector<double>& base_color_,
            const std::vector<double>& specular_color_, double specular_, double specular_mix_,
            double roughness_, double metallic_, double ior_, double alpha_,
