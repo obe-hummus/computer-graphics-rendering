@@ -48,111 +48,147 @@ def sphere_data(obj):
     # In Blender, primitive spheres are MESH objects scaled from a unit sphere.
     if obj.type != 'MESH' or "Sphere" not in obj.name:
         return None
+      
+    mat = obj.material_slots[0].material if obj.material_slots else None
+    
     return {
         "type": "SPHERE",
         "name": obj.name,
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
-        "scale": list(obj.scale)
+        "scale": list(obj.scale),
+        "material": material_data(mat)
     }
 
 def cube_data(obj):
     if obj.type != 'MESH' or "Cube" not in obj.name:
         return None
+      
+    mat = obj.material_slots[0].material if obj.material_slots else None
+    
     return {
         "type": "CUBE",
         "name": obj.name,
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
-        "scale": list(obj.scale)
+        "scale": list(obj.scale),
+        "material": material_data(mat)
     }
 
 def cylinder_data(obj):
     if obj.type != 'MESH' or "Cylinder" not in obj.name:
         return None
+      
+    mat = obj.material_slots[0].material if obj.material_slots else None
+    
     return {
         "type": "CYLINDER",
         "name": obj.name,
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
-        "scale": list(obj.scale)
+        "scale": list(obj.scale),
+        "material": material_data(mat)
     }
 
 def plane_data(obj):
     if obj.type != 'MESH' or "Plane" not in obj.name:
         return None
+      
+    mat = obj.material_slots[0].material if obj.material_slots else None
+    
     return {
         "type": "PLANE",
         "name": obj.name,
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
-        "scale": list(obj.scale)
+        "scale": list(obj.scale),
+        "material": material_data(mat)
     }
 
-def material_data(mat, export_dir):
-    """extract key principled BSDF parameters and export texture if present"""
+def material_data(mat):
+    """Extract material info from either Principled BSDF or Mix Shader (Diffuse + Glossy)."""
     if not mat:
         return None
+
     mat_info = {
         "name": mat.name,
         "base_color": [1.0, 1.0, 1.0],
+        "specular_color": [1.0, 1.0, 1.0],
         "specular": 0.5,
+        "specular_mix": 0.5,
         "roughness": 0.5,
         "metallic": 0.0,
         "ior": 1.45,
         "alpha": 1.0,
-        "texture": None
+        "texture": None,
+        "model": "UNKNOWN"
     }
 
     if not mat.use_nodes or not mat.node_tree:
+        print('return with defaults')
         return mat_info
-    
-    for node in mat.node_tree.nodes:
-        # principled BSDF
-        if node.type == 'BSDF_PRINCIPLED':
-            inputs = node.inputs
 
-            base_col = inputs.get("Base Color")
-            if base_col and len(base_col.default_value) >= 3:
-                mat_info["base_color"] = list(base_col.default_value[:3])
+    nodes = mat.node_tree.nodes
+    export_dir = os.path.dirname(bpy.data.filepath)
 
-            specular = inputs.get("Specular")
-            if specular:
-                mat_info["specular"] = float(specular.default_value)
+    # --- Detect Principled BSDF ---
+    principled = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if principled:
+        inputs = principled.inputs
+        mat_info["model"] = "PRINCIPLED"
 
-            roughness = inputs.get("Roughness")
-            if roughness:
-                mat_info["roughness"] = float(roughness.default_value)
+        base_col = inputs.get("Base Color")
+        if base_col and len(base_col.default_value) >= 3:
+            mat_info["base_color"] = list(base_col.default_value[:3])
 
-            metallic = inputs.get("Metallic")
-            if metallic:
-                mat_info["metallic"] = float(metallic.default_value)
+        for key in ["Specular", "Roughness", "Metallic", "IOR", "Alpha"]:
+            inp = inputs.get(key)
+            if inp:
+                mat_info[key.lower()] = float(inp.default_value)
 
-            ior = inputs.get("IOR")
-            if ior:
-                mat_info["ior"] = float(ior.default_value)
+    # --- Detect Mix Shader + Diffuse + Glossy ---
+    mix_node = next((n for n in nodes if n.type == 'MIX_SHADER'), None)
+    diffuse = next((n for n in nodes if n.type == 'BSDF_DIFFUSE'), None)
+    glossy = next((n for n in nodes if n.type == 'BSDF_GLOSSY'), None)
 
-            alpha = inputs.get("Alpha")
-            if alpha:
-                mat_info["alpha"] = float(alpha.default_value)
-        elif node.type == 'TEX_IMAGE' and node.image:
-          img = node.image
-          src_path = bpy.path.abspath(img.filepath)
-          if os.path.isfile(src_path):
-              filename = os.path.basename(src_path)
-              dst_path = os.path.join(export_dir, filename)
+    if mix_node and diffuse and glossy:
+        mat_info["model"] = "BLINN_PHONG"
 
-              # Copy image to export dir if not already there
-              if src_path != dst_path:
-                  try:
-                      shutil.copy2(src_path, dst_path)
-                      print(f"🖼️ Exported texture: {filename}")
-                  except Exception as e:
-                      print(f"⚠️ Could not export texture {src_path}: {e}")
+        # Diffuse term
+        base_col = diffuse.inputs.get("Color")
+        if base_col:
+            mat_info["base_color"] = list(base_col.default_value[:3])
 
-              mat_info["texture"] = filename
-    
+        # Glossy term
+        spec_col = glossy.inputs.get("Color")
+        if spec_col:
+            mat_info["specular_color"] = list(spec_col.default_value[:3])
+
+        rough = glossy.inputs.get("Roughness")
+        if rough:
+            mat_info["roughness"] = float(rough.default_value)
+
+        fac = mix_node.inputs.get("Fac")
+        if fac:
+            mat_info["specular_mix"] = float(fac.default_value)
+
+    # --- Export texture if any ---
+    for node in nodes:
+        if node.type == 'TEX_IMAGE' and node.image:
+            img = node.image
+            src_path = bpy.path.abspath(img.filepath)
+            filename_wo_ext = os.path.splitext(os.path.basename(src_path))[0]
+            dst_path = os.path.join(export_dir, f"{filename_wo_ext}.ppm")
+
+            try:
+                img.save_render(dst_path)
+                print(f"🖼️ Exported texture as PPM: {dst_path}")
+                mat_info["texture"] = os.path.basename(dst_path)
+            except Exception as e:
+                print(f"⚠️ Could not export {src_path} as PPM: {e}")
+
     return mat_info
+
 
 def export_scene_to_json(filepath):
     scene = bpy.context.scene
