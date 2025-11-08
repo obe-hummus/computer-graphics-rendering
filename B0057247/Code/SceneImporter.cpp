@@ -77,7 +77,7 @@ bool load_scene_from_file(const std::string& filename,
     if (line == "[") break;
   }
 
-  // Temporary fields
+  // temporary fields
   std::string current_type;
   std::string current_name;
   int resolution_x = 0;
@@ -90,6 +90,19 @@ bool load_scene_from_file(const std::string& filename,
   std::vector<double> translation;
   std::vector<double> rotation_euler;
   std::vector<double> scale;
+
+  // temp material fields
+  std::string mat_name;
+  std::vector<double> mat_base_color = {1.0, 1.0, 1.0};
+  std::vector<double> mat_specular_color = {1.0, 1.0, 1.0};
+  double mat_specular = 0.5;
+  double mat_specular_mix = 0.5;
+  double mat_roughness = 0.5;
+  double mat_metallic = 0.0;
+  double mat_ior = 1.45;
+  double mat_alpha = 1.0;
+  std::string mat_texture;
+  std::string mat_model = "UNKNOWN";
 
   // ✅ new camera fields
   std::string sensor_fit;
