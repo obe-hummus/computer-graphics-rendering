@@ -5,7 +5,6 @@ This script EXPORTS a json file of scene objects from blender.
 import bpy
 import json
 import os
-import shutil
 
 def camera_data(obj):
     if obj.type != 'CAMERA':
