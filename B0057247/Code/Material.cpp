@@ -1,5 +1,7 @@
 #include "Material.hpp"
 
+Material::Material() = default;
+
 Material::Material(const std::string& name_, const std::vector<double>& base_color_,
                    const std::vector<double>& specular_color_, double specular_,
                    double specular_mix_, double roughness_, double metallic_, double ior_,
