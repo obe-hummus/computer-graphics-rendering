@@ -24,6 +24,40 @@ std::string trim(const std::string& s) {
   return s.substr(start, end - start + 1);
 }
 
+std::string parse_string(const std::string& line, std::ifstream& file) {
+  std::string trimmed = trim(line);
+
+  // Handle key: "value" or key: "value",
+  auto first_quote = trimmed.find('"', trimmed.find(':'));
+  if (first_quote == std::string::npos) return "";
+
+  auto last_quote = trimmed.find('"', first_quote + 1);
+  if (last_quote == std::string::npos) return "";
+
+  std::string value = trimmed.substr(first_quote + 1, last_quote - first_quote - 1);
+  return trim(value);
+}
+
+double parse_double(const std::string& line, std::ifstream& file) {
+  std::string trimmed = trim(line);
+
+  auto colon = trimmed.find(':');
+  if (colon == std::string::npos) return 0.0;
+
+  std::string num_str = trimmed.substr(colon + 1);
+
+  // Remove trailing comma and whitespace
+  num_str.erase(std::remove(num_str.begin(), num_str.end(), ','), num_str.end());
+  num_str = trim(num_str);
+
+  try {
+    return std::stod(num_str);
+  } catch (const std::invalid_argument&) {
+    std::cerr << "⚠️ Warning: could not parse '" << num_str << "' as double.\n";
+    return 0.0;
+  }
+}
+
 std::vector<double> parse_array(const std::string& first_line, std::ifstream& file) {
   std::vector<double> values;
   std::string content = trim(first_line);
@@ -152,6 +186,28 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"scale\"") != std::string::npos) {
         // auto pos = line.find(":");
         scale = parse_array(line, file);
+      } else if (line.find("\"mat_name\"") != std::string::npos) {
+        mat_name = parse_string(line, file);
+      } else if (line.find("\"mat_base_color\"") != std::string::npos) {
+        mat_base_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular_color\"") != std::string::npos) {
+        mat_specular_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular\"") != std::string::npos) {
+        mat_specular = parse_double(line, file);
+      } else if (line.find("\"mat_specular_mix\"") != std::string::npos) {
+        mat_specular_mix = parse_double(line, file);
+      } else if (line.find("\"mat_roughness\"") != std::string::npos) {
+        mat_roughness = parse_double(line, file);
+      } else if (line.find("\"mat_metallic\"") != std::string::npos) {
+        mat_metallic = parse_double(line, file);
+      } else if (line.find("\"mat_ior\"") != std::string::npos) {
+        mat_ior = parse_double(line, file);
+      } else if (line.find("\"mat_alpha\"") != std::string::npos) {
+        mat_alpha = parse_double(line, file);
+      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
+      } else if (line.find("\"mat_model\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
       }
     }
     // CYLINDER
@@ -163,6 +219,28 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"scale\"") != std::string::npos) {
         // auto pos = line.find(":");
         scale = parse_array(line, file);
+      } else if (line.find("\"mat_name\"") != std::string::npos) {
+        mat_name = parse_string(line, file);
+      } else if (line.find("\"mat_base_color\"") != std::string::npos) {
+        mat_base_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular_color\"") != std::string::npos) {
+        mat_specular_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular\"") != std::string::npos) {
+        mat_specular = parse_double(line, file);
+      } else if (line.find("\"mat_specular_mix\"") != std::string::npos) {
+        mat_specular_mix = parse_double(line, file);
+      } else if (line.find("\"mat_roughness\"") != std::string::npos) {
+        mat_roughness = parse_double(line, file);
+      } else if (line.find("\"mat_metallic\"") != std::string::npos) {
+        mat_metallic = parse_double(line, file);
+      } else if (line.find("\"mat_ior\"") != std::string::npos) {
+        mat_ior = parse_double(line, file);
+      } else if (line.find("\"mat_alpha\"") != std::string::npos) {
+        mat_alpha = parse_double(line, file);
+      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
+      } else if (line.find("\"mat_model\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
       }
     }
     // PLANE
@@ -174,6 +252,28 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"scale\"") != std::string::npos) {
         // auto pos = line.find(":");
         scale = parse_array(line, file);
+      } else if (line.find("\"mat_name\"") != std::string::npos) {
+        mat_name = parse_string(line, file);
+      } else if (line.find("\"mat_base_color\"") != std::string::npos) {
+        mat_base_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular_color\"") != std::string::npos) {
+        mat_specular_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular\"") != std::string::npos) {
+        mat_specular = parse_double(line, file);
+      } else if (line.find("\"mat_specular_mix\"") != std::string::npos) {
+        mat_specular_mix = parse_double(line, file);
+      } else if (line.find("\"mat_roughness\"") != std::string::npos) {
+        mat_roughness = parse_double(line, file);
+      } else if (line.find("\"mat_metallic\"") != std::string::npos) {
+        mat_metallic = parse_double(line, file);
+      } else if (line.find("\"mat_ior\"") != std::string::npos) {
+        mat_ior = parse_double(line, file);
+      } else if (line.find("\"mat_alpha\"") != std::string::npos) {
+        mat_alpha = parse_double(line, file);
+      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
+      } else if (line.find("\"mat_model\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
       }
     }
     // CUBE
@@ -185,6 +285,28 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"scale\"") != std::string::npos) {
         // auto pos = line.find(":");
         scale = parse_array(line, file);
+      } else if (line.find("\"mat_name\"") != std::string::npos) {
+        mat_name = parse_string(line, file);
+      } else if (line.find("\"mat_base_color\"") != std::string::npos) {
+        mat_base_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular_color\"") != std::string::npos) {
+        mat_specular_color = parse_array(line, file);
+      } else if (line.find("\"mat_specular\"") != std::string::npos) {
+        mat_specular = parse_double(line, file);
+      } else if (line.find("\"mat_specular_mix\"") != std::string::npos) {
+        mat_specular_mix = parse_double(line, file);
+      } else if (line.find("\"mat_roughness\"") != std::string::npos) {
+        mat_roughness = parse_double(line, file);
+      } else if (line.find("\"mat_metallic\"") != std::string::npos) {
+        mat_metallic = parse_double(line, file);
+      } else if (line.find("\"mat_ior\"") != std::string::npos) {
+        mat_ior = parse_double(line, file);
+      } else if (line.find("\"mat_alpha\"") != std::string::npos) {
+        mat_alpha = parse_double(line, file);
+      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
+      } else if (line.find("\"mat_model\"") != std::string::npos) {
+        mat_texture = parse_string(line, file);
       }
     }
     // POINT_LIGHT
