@@ -176,11 +176,11 @@ def material_data(mat):
     principled = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if principled:
         inputs = principled.inputs
-        mat_info["model"] = "PRINCIPLED"
+        mat_info["mat_model"] = "PRINCIPLED"
 
         base_col = inputs.get("Base Color")
         if base_col and len(base_col.default_value) >= 3:
-            mat_info["base_color"] = list(base_col.default_value[:3])
+            mat_info["mat_base_color"] = list(base_col.default_value[:3])
 
         for key in ["Specular", "Roughness", "Metallic", "IOR", "Alpha"]:
             inp = inputs.get(key)
@@ -193,25 +193,25 @@ def material_data(mat):
     glossy = next((n for n in nodes if n.type == 'BSDF_GLOSSY'), None)
 
     if mix_node and diffuse and glossy:
-        mat_info["model"] = "BLINN_PHONG"
+        mat_info["mat_model"] = "BLINN_PHONG"
 
         # Diffuse term
         base_col = diffuse.inputs.get("Color")
         if base_col:
-            mat_info["base_color"] = list(base_col.default_value[:3])
+            mat_info["mat_base_color"] = list(base_col.default_value[:3])
 
         # Glossy term
         spec_col = glossy.inputs.get("Color")
         if spec_col:
-            mat_info["specular_color"] = list(spec_col.default_value[:3])
+            mat_info["mat_specular_color"] = list(spec_col.default_value[:3])
 
         rough = glossy.inputs.get("Roughness")
         if rough:
-            mat_info["roughness"] = float(rough.default_value)
+            mat_info["mat_roughness"] = float(rough.default_value)
 
         fac = mix_node.inputs.get("Fac")
         if fac:
-            mat_info["specular_mix"] = float(fac.default_value)
+            mat_info["mat_specular_mix"] = float(fac.default_value)
 
     # --- Export texture if any ---
     for node in nodes:
@@ -224,7 +224,7 @@ def material_data(mat):
             try:
                 img.save_render(dst_path)
                 print(f"🖼️ Exported texture as PPM: {dst_path}")
-                mat_info["texture"] = os.path.basename(dst_path)
+                mat_info["mat_texture"] = os.path.basename(dst_path)
             except Exception as e:
                 print(f"⚠️ Could not export {src_path} as PPM: {e}")
 

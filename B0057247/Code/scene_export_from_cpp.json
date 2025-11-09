@@ -5,7 +5,17 @@
   "translation": [0.5, 0.333333, 0.2],
   "rotation_euler": [0, 0, 0],
   "scale": [0.145914, 0.0537516, 0.0912544],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.223211, 0.736471, 0.676699],
+  "mat_specular_color": [0.89218, 0.0869388, 0.421922],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.123838,
+  "mat_roughness": 0.139291,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -13,7 +23,17 @@
   "translation": [0.25, 0.666667, 0.4],
   "rotation_euler": [0, 0, 0],
   "scale": [0.125803, 0.0539804, 0.0798256],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.649884, 0.544941, 0.220441],
+  "mat_specular_color": [0.589266, 0.80943, 0.00649876],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.744655,
+  "mat_roughness": 0.083728,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -21,7 +41,17 @@
   "translation": [0.75, 0.111111, 0.6],
   "rotation_euler": [0, 0, 0],
   "scale": [0.101038, 0.0733219, 0.193582],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.336595, 0.0927458, 0.0967164],
+  "mat_specular_color": [0.847494, 0.603726, 0.807128],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.683785,
+  "mat_roughness": 0.094540,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -29,7 +59,17 @@
   "translation": [0.125, 0.444444, 0.8],
   "rotation_euler": [0, 0, 0],
   "scale": [0.195967, 0.10678, 0.132806],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.829405, 0.61852, 0.861707],
+  "mat_specular_color": [0.577352, 0.704572, 0.0458244],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.282319,
+  "mat_roughness": 0.124050,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -37,7 +77,17 @@
   "translation": [0.625, 0.777778, 0.04],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0619688, 0.0849186, 0.0651502],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.277974, 0.635684, 0.364832],
+  "mat_specular_color": [0.370181, 0.209507, 0.266978],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.849324,
+  "mat_roughness": 0.086670,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -45,7 +95,17 @@
   "translation": [0.375, 0.222222, 0.24],
   "rotation_euler": [0, 0, 0],
   "scale": [0.14137, 0.0756708, 0.159369],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.163402, 0.379455, 0.989523],
+  "mat_specular_color": [0.64, 0.55695, 0.684614],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.774282,
+  "mat_roughness": 0.079697,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -53,7 +113,17 @@
   "translation": [0.875, 0.555556, 0.44],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0843572, 0.054815, 0.097318],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.267741, 0.210983, 0.94291],
+  "mat_specular_color": [0.876368, 0.314678, 0.655439],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.416506,
+  "mat_roughness": 0.073768,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -61,7 +131,17 @@
   "translation": [0.0625, 0.888889, 0.64],
   "rotation_euler": [0, 0, 0],
   "scale": [0.118828, 0.089732, 0.0869941],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.561368, 0.262742, 0.584586],
+  "mat_specular_color": [0.897823, 0.399401, 0.219321],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.898030,
+  "mat_roughness": 0.096760,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -69,7 +149,17 @@
   "translation": [0.5625, 0.037037, 0.84],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0636364, 0.0570675, 0.0664474],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.627446, 0.792079, 0.42216],
+  "mat_specular_color": [0.0635277, 0.381619, 0.996121],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.523291,
+  "mat_roughness": 0.071703,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -77,7 +167,17 @@
   "translation": [0.3125, 0.37037, 0.08],
   "rotation_euler": [0, 0, 0],
   "scale": [0.179117, 0.0517222, 0.158108],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.68171, 0.53697, 0.266825],
+  "mat_specular_color": [0.640962, 0.111552, 0.434765],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.462979,
+  "mat_roughness": 0.072315,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -85,7 +185,17 @@
   "translation": [0.8125, 0.703704, 0.28],
   "rotation_euler": [0, 0, 0],
   "scale": [0.181378, 0.0895084, 0.125088],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.178652, 0.912628, 0.870519],
+  "mat_specular_color": [0.298445, 0.63895, 0.60897],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.222271,
+  "mat_roughness": 0.080354,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -93,7 +203,17 @@
   "translation": [0.1875, 0.148148, 0.48],
   "rotation_euler": [0, 0, 0],
   "scale": [0.130907, 0.166794, 0.129553],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.000571896, 0.324156, 0.0194767],
+  "mat_specular_color": [0.929099, 0.878722, 0.831666],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.346011,
+  "mat_roughness": 0.218188,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -101,7 +221,17 @@
   "translation": [0.6875, 0.481481, 0.68],
   "rotation_euler": [0, 0, 0],
   "scale": [0.181701, 0.192042, 0.062848],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.48599, 0.0692125, 0.760602],
+  "mat_specular_color": [0.765834, 0.128391, 0.475282],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.539843,
+  "mat_roughness": 0.128713,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -109,7 +239,17 @@
   "translation": [0.4375, 0.814815, 0.88],
   "rotation_euler": [0, 0, 0],
   "scale": [0.180865, 0.113471, 0.0817697],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.539296, 0.729931, 0.201151],
+  "mat_specular_color": [0.311716, 0.995149, 0.649878],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.450480,
+  "mat_roughness": 0.096074,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -117,7 +257,17 @@
   "translation": [0.9375, 0.259259, 0.12],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0681506, 0.0837046, 0.100713],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.588309, 0.230115, 0.220217],
+  "mat_specular_color": [0.0709931, 0.631103, 0.228942],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.824336,
+  "mat_roughness": 0.075956,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -125,7 +275,17 @@
   "translation": [0.03125, 0.592593, 0.32],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0606286, 0.0857007, 0.150347],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.214237, 0.132312, 0.935514],
+  "mat_specular_color": [0.571043, 0.472671, 0.784619],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.745998,
+  "mat_roughness": 0.147158,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -133,7 +293,17 @@
   "translation": [0.53125, 0.925926, 0.52],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0645396, 0.114658, 0.113537],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.467025, 0.729076, 0.673365],
+  "mat_specular_color": [0.984165, 0.0984179, 0.402621],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.371442,
+  "mat_roughness": 0.075871,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -141,7 +311,17 @@
   "translation": [0.28125, 0.0740741, 0.72],
   "rotation_euler": [0, 0, 0],
   "scale": [0.0872985, 0.0785313, 0.117292],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.421882, 0.278545, 0.249806],
+  "mat_specular_color": [0.923266, 0.443131, 0.861349],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.540260,
+  "mat_roughness": 0.225809,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -149,7 +329,17 @@
   "translation": [0.78125, 0.407407, 0.92],
   "rotation_euler": [0, 0, 0],
   "scale": [0.199892, 0.175404, 0.195349],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.926367, 0.848696, 0.166311],
+  "mat_specular_color": [0.485641, 0.213747, 0.40104],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.146908,
+  "mat_roughness": 0.110428,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "SPHERE",
@@ -157,7 +347,17 @@
   "translation": [0.15625, 0.740741, 0.16],
   "rotation_euler": [0, 0, 0],
   "scale": [0.197796, 0.0897805, 0.167611],
-  "mat_specular": 0.500000
+  "mat_name": "",
+  "mat_base_color": [0.455008, 0.423007, 0.957318],
+  "mat_specular_color": [0.995423, 0.555768, 0.718408],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.223837,
+  "mat_roughness": 0.122744,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "CAMERA",
@@ -188,7 +388,18 @@
   "name": "Plane",
   "translation": [-0.35987, 1.07716, -0.191636],
   "rotation_euler": [0, 0, 0],
-  "scale": [1.18166, 1.18166, 1.18166]
+  "scale": [1.18166, 1.18166, 1.18166],
+  "mat_name": "",
+  "mat_base_color": [0.829405, 0.61852, 0.861707],
+  "mat_specular_color": [0.577352, 0.704572, 0.0458244],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.282319,
+  "mat_roughness": 0.124050,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 },
 {
   "type": "POINT_LIGHT",
@@ -207,6 +418,17 @@
   "name": "Plane.001",
   "translation": [-0.35987, 1.07716, -0.191636],
   "rotation_euler": [0, 0, 0],
-  "scale": [1.18166, 1.18166, 1.18166]
+  "scale": [1.18166, 1.18166, 1.18166],
+  "mat_name": "",
+  "mat_base_color": [0.829405, 0.61852, 0.861707],
+  "mat_specular_color": [0.577352, 0.704572, 0.0458244],
+  "mat_specular": 0.500000,
+  "mat_specular_mix": 0.282319,
+  "mat_roughness": 0.124050,
+  "mat_metallic": 0.000000,
+  "mat_ior": 1.450000,
+  "mat_alpha": 1.000000,
+  "mat_texture": "",
+  "mat_model": "BLINN_PHONG"
 }
 ]

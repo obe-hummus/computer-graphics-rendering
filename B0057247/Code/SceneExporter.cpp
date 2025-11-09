@@ -56,6 +56,15 @@ void write_kv(std::ofstream& out, const std::string& key, const T& value, bool c
   out << "\n";
 }
 
+// write string values of keys
+template <>
+void write_kv<std::string>(std::ofstream& out, const std::string& key, const std::string& value,
+                           bool comma) {
+  out << "  \"" << key << "\": \"" << value << "\"";
+  if (comma) out << ",";
+  out << "\n";
+}
+
 // Write a key/array pair
 void write_array(std::ofstream& out, const std::string& key, const std::vector<double>& arr,
                  bool comma = true) {
@@ -83,8 +92,8 @@ bool export_scene_to_file(const std::string& filename,
 
     // Detect type via RTTI (dynamic_cast)
     if (auto sphere = std::dynamic_pointer_cast<Sphere>(obj)) {
-      write_kv(out, "type", "\"SPHERE\"");
-      write_kv(out, "name", "\"" + sphere->name + "\"");
+      write_kv(out, "type", std::string("SPHERE"));
+      write_kv(out, "name", sphere->name);
       write_array(out, "translation", sphere->translation);
       write_array(out, "rotation_euler", sphere->rotation_euler);
       write_array(out, "scale", sphere->scale);
@@ -100,8 +109,8 @@ bool export_scene_to_file(const std::string& filename,
       write_kv(out, "mat_texture", sphere->material.texture);
       write_kv(out, "mat_model", sphere->material.model, false);
     } else if (auto cylinder = std::dynamic_pointer_cast<Cylinder>(obj)) {
-      write_kv(out, "type", "\"CYLINDER\"");
-      write_kv(out, "name", "\"" + cylinder->name + "\"");
+      write_kv(out, "type", std::string("CYLINDER"));
+      write_kv(out, "name", cylinder->name);
       write_array(out, "translation", cylinder->translation);
       write_array(out, "rotation_euler", cylinder->rotation_euler);
       write_array(out, "scale", cylinder->scale, false);
@@ -117,11 +126,11 @@ bool export_scene_to_file(const std::string& filename,
       write_kv(out, "mat_texture", cylinder->material.texture);
       write_kv(out, "mat_model", cylinder->material.model, false);
     } else if (auto plane = std::dynamic_pointer_cast<Plane>(obj)) {
-      write_kv(out, "type", "\"PLANE\"");
-      write_kv(out, "name", "\"" + plane->name + "\"");
+      write_kv(out, "type", std::string("PLANE"));
+      write_kv(out, "name", plane->name);
       write_array(out, "translation", plane->translation);
       write_array(out, "rotation_euler", plane->rotation_euler);
-      write_array(out, "scale", plane->scale, false);
+      write_array(out, "scale", plane->scale);
       write_kv(out, "mat_name", plane->material.name);
       write_array(out, "mat_base_color", plane->material.base_color);
       write_array(out, "mat_specular_color", plane->material.specular_color);
@@ -134,11 +143,11 @@ bool export_scene_to_file(const std::string& filename,
       write_kv(out, "mat_texture", plane->material.texture);
       write_kv(out, "mat_model", plane->material.model, false);
     } else if (auto cube = std::dynamic_pointer_cast<Cube>(obj)) {
-      write_kv(out, "type", "\"CUBE\"");
-      write_kv(out, "name", "\"" + cube->name + "\"");
+      write_kv(out, "type", std::string("CUBE"));
+      write_kv(out, "name", cube->name);
       write_array(out, "translation", cube->translation);
       write_array(out, "rotation_euler", cube->rotation_euler);
-      write_array(out, "scale", cube->scale, false);
+      write_array(out, "scale", cube->scale);
       write_kv(out, "mat_name", cube->material.name);
       write_array(out, "mat_base_color", cube->material.base_color);
       write_array(out, "mat_specular_color", cube->material.specular_color);
@@ -151,13 +160,13 @@ bool export_scene_to_file(const std::string& filename,
       write_kv(out, "mat_texture", cube->material.texture);
       write_kv(out, "mat_model", cube->material.model, false);
     } else if (auto pl = std::dynamic_pointer_cast<PointLight>(obj)) {
-      write_kv(out, "type", "\"POINT_LIGHT\"");
-      write_kv(out, "name", "\"" + pl->name + "\"");
+      write_kv(out, "type", std::string("POINT_LIGHT"));
+      write_kv(out, "name", pl->name);
       write_array(out, "location", pl->location);
       write_kv(out, "radiant_intensity", pl->radiant_intensity, false);
     } else if (auto cam = std::dynamic_pointer_cast<Camera>(obj)) {
-      write_kv(out, "type", "\"CAMERA\"");
-      write_kv(out, "name", "\"" + cam->name + "\"");
+      write_kv(out, "type", std::string("CAMERA"));
+      write_kv(out, "name", cam->name);
       write_array(out, "translation", cam->translation);
       write_array(out, "rotation_euler", cam->rotation_euler);
 
@@ -169,7 +178,7 @@ bool export_scene_to_file(const std::string& filename,
       write_kv(out, "resolution_y", cam->resolution_y);
 
       // ✅ Added Blender-accurate projection fields
-      write_kv(out, "sensor_fit", "\"" + cam->sensor_fit + "\"");
+      write_kv(out, "sensor_fit", cam->sensor_fit);
       write_kv(out, "fov_x_rad", cam->fov_x_rad);
       write_kv(out, "fov_y_rad", cam->fov_y_rad);
       write_kv(out, "shift_x", cam->shift_x);
@@ -181,8 +190,8 @@ bool export_scene_to_file(const std::string& filename,
       out << "  \"matrix_world\": " << matrix_to_json(cam->matrix_world) << "\n";
     } else if (auto ray = std::dynamic_pointer_cast<Ray>(obj)) {
       {
-        write_kv(out, "type", "\"RAY\"");
-        write_kv(out, "name", "\"" + ray->name + "\"");
+        write_kv(out, "type", std::string("RAY"));
+        write_kv(out, "name", ray->name);
         write_array(out, "origin", ray->origin);
         write_array(out, "direction", ray->direction, false);
       }
