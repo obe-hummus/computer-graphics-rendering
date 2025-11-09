@@ -49,6 +49,7 @@ def sphere_data(obj):
         return None
       
     mat = obj.material_slots[0].material if obj.material_slots else None
+    mat_info = material_data(mat)
     
     return {
         "type": "SPHERE",
@@ -56,7 +57,17 @@ def sphere_data(obj):
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
         "scale": list(obj.scale),
-        "material": material_data(mat)
+        "mat_name": mat_info["mat_name"],
+        "mat_base_color": mat_info["mat_base_color"],
+        "mat_specular_color": mat_info["mat_specular_color"],
+        "mat_specular": mat_info["mat_specular"],
+        "mat_specular_mix": mat_info["mat_specular_mix"],
+        "mat_roughness": mat_info["mat_roughness"],
+        "mat_metallic": mat_info["mat_metallic"],
+        "mat_ior": mat_info["mat_ior"],
+        "mat_alpha": mat_info["mat_alpha"],
+        "mat_texture": mat_info["mat_texture"],
+        "mat_model": mat_info["mat_model"]
     }
 
 def cube_data(obj):
@@ -64,6 +75,7 @@ def cube_data(obj):
         return None
       
     mat = obj.material_slots[0].material if obj.material_slots else None
+    mat_info = material_data(mat)
     
     return {
         "type": "CUBE",
@@ -71,7 +83,17 @@ def cube_data(obj):
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
         "scale": list(obj.scale),
-        "material": material_data(mat)
+        "mat_name": mat_info["mat_name"],
+        "mat_base_color": mat_info["mat_base_color"],
+        "mat_specular_color": mat_info["mat_specular_color"],
+        "mat_specular": mat_info["mat_specular"],
+        "mat_specular_mix": mat_info["mat_specular_mix"],
+        "mat_roughness": mat_info["mat_roughness"],
+        "mat_metallic": mat_info["mat_metallic"],
+        "mat_ior": mat_info["mat_ior"],
+        "mat_alpha": mat_info["mat_alpha"],
+        "mat_texture": mat_info["mat_texture"],
+        "mat_model": mat_info["mat_model"]
     }
 
 def cylinder_data(obj):
@@ -79,6 +101,7 @@ def cylinder_data(obj):
         return None
       
     mat = obj.material_slots[0].material if obj.material_slots else None
+    mat_info = material_data(mat)
     
     return {
         "type": "CYLINDER",
@@ -86,7 +109,17 @@ def cylinder_data(obj):
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
         "scale": list(obj.scale),
-        "material": material_data(mat)
+        "mat_name": mat_info["mat_name"],
+        "mat_base_color": mat_info["mat_base_color"],
+        "mat_specular_color": mat_info["mat_specular_color"],
+        "mat_specular": mat_info["mat_specular"],
+        "mat_specular_mix": mat_info["mat_specular_mix"],
+        "mat_roughness": mat_info["mat_roughness"],
+        "mat_metallic": mat_info["mat_metallic"],
+        "mat_ior": mat_info["mat_ior"],
+        "mat_alpha": mat_info["mat_alpha"],
+        "mat_texture": mat_info["mat_texture"],
+        "mat_model": mat_info["mat_model"]
     }
 
 def plane_data(obj):
@@ -94,6 +127,7 @@ def plane_data(obj):
         return None
       
     mat = obj.material_slots[0].material if obj.material_slots else None
+    mat_info = material_data(mat)
     
     return {
         "type": "PLANE",
@@ -101,29 +135,37 @@ def plane_data(obj):
         "translation": list(obj.location),
         "rotation_euler": list(obj.rotation_euler),
         "scale": list(obj.scale),
-        "material": material_data(mat)
+        "mat_name": mat_info["mat_name"],
+        "mat_base_color": mat_info["mat_base_color"],
+        "mat_specular_color": mat_info["mat_specular_color"],
+        "mat_specular": mat_info["mat_specular"],
+        "mat_specular_mix": mat_info["mat_specular_mix"],
+        "mat_roughness": mat_info["mat_roughness"],
+        "mat_metallic": mat_info["mat_metallic"],
+        "mat_ior": mat_info["mat_ior"],
+        "mat_alpha": mat_info["mat_alpha"],
+        "mat_texture": mat_info["mat_texture"],
+        "mat_model": mat_info["mat_model"]
     }
 
 def material_data(mat):
     """Extract material info from either Principled BSDF or Mix Shader (Diffuse + Glossy)."""
-    if not mat:
-        return None
-
+    
     mat_info = {
-        "name": mat.name,
-        "base_color": [1.0, 1.0, 1.0],
-        "specular_color": [1.0, 1.0, 1.0],
-        "specular": 0.5,
-        "specular_mix": 0.5,
-        "roughness": 0.5,
-        "metallic": 0.0,
-        "ior": 1.45,
-        "alpha": 1.0,
-        "texture": None,
-        "model": "UNKNOWN"
+        "mat_name": "UNKNOWN",
+        "mat_base_color": [1.0, 1.0, 1.0],
+        "mat_specular_color": [1.0, 1.0, 1.0],
+        "mat_specular": 0.5,
+        "mat_specular_mix": 0.5,
+        "mat_roughness": 0.5,
+        "mat_metallic": 0.0,
+        "mat_ior": 1.45,
+        "mat_alpha": 1.0,
+        "mat_texture": None,
+        "mat_model": "UNKNOWN"
     }
 
-    if not mat.use_nodes or not mat.node_tree:
+    if not mat or not mat.use_nodes or not mat.node_tree:
         print('return with defaults')
         return mat_info
 
@@ -143,7 +185,7 @@ def material_data(mat):
         for key in ["Specular", "Roughness", "Metallic", "IOR", "Alpha"]:
             inp = inputs.get(key)
             if inp:
-                mat_info[key.lower()] = float(inp.default_value)
+                mat_info[f"mat_{key.lower()}"] = float(inp.default_value)
 
     # --- Detect Mix Shader + Diffuse + Glossy ---
     mix_node = next((n for n in nodes if n.type == 'MIX_SHADER'), None)
