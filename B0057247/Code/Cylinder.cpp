@@ -150,5 +150,6 @@ void Cylinder::print() const {
             << rotation_euler[2] << ")"
             << ", scale=(" << scale[0] << "," << scale[1] << "," << scale[2] << ")"
             << "\n";
+  material.print();
   std::cout << std::endl;
 }
