@@ -27,5 +27,5 @@ class Material {
            double roughness_, double metallic_, double ior_, double alpha_,
            const std::string& texture_, const std::string& model_);
 
-  virtual void print() const = 0;
+  void print() const;
 };
