@@ -30,19 +30,6 @@ std::string vec_to_json(const std::vector<double>& v) {
   return oss.str();
 }
 
-// Convert vector<vector<double>> to JSON array-of-arrays
-// std::string vec2d_to_json(const std::vector<std::vector<double>>& vv) {
-//   std::ostringstream oss;
-//   oss << "[\n";
-//   for (size_t i = 0; i < vv.size(); ++i) {
-//     oss << "    " << vec_to_json(vv[i]);
-//     if (i + 1 < vv.size()) oss << ",";
-//     oss << "\n";
-//   }
-//   oss << "  ]";
-//   return oss.str();
-// }
-
 // Convert 4x4 matrix (std::array<std::array<double, 4>, 4>) to JSON
 std::string matrix_to_json(const std::array<std::array<double, 4>, 4>& mat) {
   std::ostringstream oss;
@@ -100,25 +87,69 @@ bool export_scene_to_file(const std::string& filename,
       write_kv(out, "name", "\"" + sphere->name + "\"");
       write_array(out, "translation", sphere->translation);
       write_array(out, "rotation_euler", sphere->rotation_euler);
-      write_array(out, "scale", sphere->scale, false);
+      write_array(out, "scale", sphere->scale);
+      write_kv(out, "mat_name", sphere->material.name);
+      write_array(out, "mat_base_color", sphere->material.base_color);
+      write_array(out, "mat_specular_color", sphere->material.specular_color);
+      write_kv(out, "mat_specular", sphere->material.specular);
+      write_kv(out, "mat_specular_mix", sphere->material.specular_mix);
+      write_kv(out, "mat_roughness", sphere->material.roughness);
+      write_kv(out, "mat_metallic", sphere->material.metallic);
+      write_kv(out, "mat_ior", sphere->material.ior);
+      write_kv(out, "mat_alpha", sphere->material.alpha);
+      write_kv(out, "mat_texture", sphere->material.texture);
+      write_kv(out, "mat_model", sphere->material.model, false);
     } else if (auto cylinder = std::dynamic_pointer_cast<Cylinder>(obj)) {
       write_kv(out, "type", "\"CYLINDER\"");
       write_kv(out, "name", "\"" + cylinder->name + "\"");
       write_array(out, "translation", cylinder->translation);
       write_array(out, "rotation_euler", cylinder->rotation_euler);
       write_array(out, "scale", cylinder->scale, false);
+      write_kv(out, "mat_name", cylinder->material.name);
+      write_array(out, "mat_base_color", cylinder->material.base_color);
+      write_array(out, "mat_specular_color", cylinder->material.specular_color);
+      write_kv(out, "mat_specular", cylinder->material.specular);
+      write_kv(out, "mat_specular_mix", cylinder->material.specular_mix);
+      write_kv(out, "mat_roughness", cylinder->material.roughness);
+      write_kv(out, "mat_metallic", cylinder->material.metallic);
+      write_kv(out, "mat_ior", cylinder->material.ior);
+      write_kv(out, "mat_alpha", cylinder->material.alpha);
+      write_kv(out, "mat_texture", cylinder->material.texture);
+      write_kv(out, "mat_model", cylinder->material.model, false);
     } else if (auto plane = std::dynamic_pointer_cast<Plane>(obj)) {
       write_kv(out, "type", "\"PLANE\"");
       write_kv(out, "name", "\"" + plane->name + "\"");
       write_array(out, "translation", plane->translation);
       write_array(out, "rotation_euler", plane->rotation_euler);
       write_array(out, "scale", plane->scale, false);
+      write_kv(out, "mat_name", plane->material.name);
+      write_array(out, "mat_base_color", plane->material.base_color);
+      write_array(out, "mat_specular_color", plane->material.specular_color);
+      write_kv(out, "mat_specular", plane->material.specular);
+      write_kv(out, "mat_specular_mix", plane->material.specular_mix);
+      write_kv(out, "mat_roughness", plane->material.roughness);
+      write_kv(out, "mat_metallic", plane->material.metallic);
+      write_kv(out, "mat_ior", plane->material.ior);
+      write_kv(out, "mat_alpha", plane->material.alpha);
+      write_kv(out, "mat_texture", plane->material.texture);
+      write_kv(out, "mat_model", plane->material.model, false);
     } else if (auto cube = std::dynamic_pointer_cast<Cube>(obj)) {
       write_kv(out, "type", "\"CUBE\"");
       write_kv(out, "name", "\"" + cube->name + "\"");
       write_array(out, "translation", cube->translation);
       write_array(out, "rotation_euler", cube->rotation_euler);
       write_array(out, "scale", cube->scale, false);
+      write_kv(out, "mat_name", cube->material.name);
+      write_array(out, "mat_base_color", cube->material.base_color);
+      write_array(out, "mat_specular_color", cube->material.specular_color);
+      write_kv(out, "mat_specular", cube->material.specular);
+      write_kv(out, "mat_specular_mix", cube->material.specular_mix);
+      write_kv(out, "mat_roughness", cube->material.roughness);
+      write_kv(out, "mat_metallic", cube->material.metallic);
+      write_kv(out, "mat_ior", cube->material.ior);
+      write_kv(out, "mat_alpha", cube->material.alpha);
+      write_kv(out, "mat_texture", cube->material.texture);
+      write_kv(out, "mat_model", cube->material.model, false);
     } else if (auto pl = std::dynamic_pointer_cast<PointLight>(obj)) {
       write_kv(out, "type", "\"POINT_LIGHT\"");
       write_kv(out, "name", "\"" + pl->name + "\"");
