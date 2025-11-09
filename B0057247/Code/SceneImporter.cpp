@@ -10,6 +10,7 @@
 #include "Camera.hpp"
 #include "Cube.hpp"
 #include "Cylinder.hpp"
+#include "Material.hpp"
 #include "Plane.hpp"
 #include "PointLight.hpp"
 #include "Ray.hpp"
@@ -387,8 +388,20 @@ bool load_scene_from_file(const std::string& filename,
     if (line == "}" || line == "},") {
       if (!current_type.empty() && !current_name.empty()) {
         if (current_type == "SPHERE") {
-          scene_objects.push_back(std::make_shared<Sphere>(current_name, next_shape_id++,
-                                                           translation, rotation_euler, scale));
+          Material mat;
+          mat.name = mat_name;
+          mat.base_color = mat_base_color;
+          mat.specular_color = mat_specular_color;
+          mat.specular = mat_specular;
+          mat.specular_mix = mat_specular_mix;
+          mat.roughness = mat_roughness;
+          mat.metallic = mat_metallic;
+          mat.ior = mat_ior;
+          mat.alpha = mat_alpha;
+          mat.texture = mat_texture;
+          mat.model = mat_model;
+          scene_objects.push_back(std::make_shared<Sphere>(
+              current_name, next_shape_id++, translation, rotation_euler, scale, mat));
         } else if (current_type == "CYLINDER") {
           scene_objects.push_back(std::make_shared<Cylinder>(current_name, next_shape_id++,
                                                              translation, rotation_euler, scale));

@@ -4,18 +4,17 @@
 
 class Material {
  public:
-  std::string name;
+  std::string name = "";
   std::vector<double> base_color = {1.0, 1.0, 1.0};
   std::vector<double> specular_color = {1.0, 1.0, 1.0};
-
   double specular = 0.5;
   double specular_mix = 0.5;
   double roughness = 0.5;
   double metallic = 0.0;
   double ior = 1.45;
   double alpha = 1.0;
-  std::string texture;
-  std::string model = "UNKNOWN";
+  std::string texture = "";
+  std::string model = "";
 
   // derived properties for Blinn-Phong
   inline double kd() const { return 1.0 - specular_mix; }

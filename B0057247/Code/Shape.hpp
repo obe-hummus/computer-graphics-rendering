@@ -22,7 +22,7 @@ class Shape : public SceneObject {
 
   Shape(const std::string& name_, const std::string& type_, int id_,
         const std::vector<double>& translation_, const std::vector<double>& rotation_euler_,
-        const std::vector<double>& scale_);
+        const std::vector<double>& scale_, const Material& material_);
 
   virtual bool intersect(Hit& hit) const = 0;
 
