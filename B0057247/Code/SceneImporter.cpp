@@ -92,7 +92,7 @@ bool load_scene_from_file(const std::string& filename,
   std::vector<double> scale;
 
   // temp material fields
-  std::string mat_name;
+  std::string mat_name = "";
   std::vector<double> mat_base_color = {1.0, 1.0, 1.0};
   std::vector<double> mat_specular_color = {1.0, 1.0, 1.0};
   double mat_specular = 0.5;
@@ -101,8 +101,8 @@ bool load_scene_from_file(const std::string& filename,
   double mat_metallic = 0.0;
   double mat_ior = 1.45;
   double mat_alpha = 1.0;
-  std::string mat_texture;
-  std::string mat_model = "UNKNOWN";
+  std::string mat_texture = "";
+  std::string mat_model = "";
 
   // ✅ new camera fields
   std::string sensor_fit;
@@ -301,6 +301,17 @@ bool load_scene_from_file(const std::string& filename,
         fov_x_rad = fov_y_rad = shift_x = shift_y = 0.0;
         clip_start = clip_end = 0.0;
         matrix_world = {};
+        mat_name = "";
+        mat_base_color = {1.0, 1.0, 1.0};
+        mat_specular_color = {1.0, 1.0, 1.0};
+        mat_specular = 0.5;
+        mat_specular_mix = 0.5;
+        mat_roughness = 0.5;
+        mat_metallic = 0.0;
+        mat_ior = 1.45;
+        mat_alpha = 1.0;
+        mat_texture = "";
+        mat_model = "";
       }
     }
   }

@@ -152,7 +152,7 @@ def material_data(mat):
     """Extract material info from either Principled BSDF or Mix Shader (Diffuse + Glossy)."""
     
     mat_info = {
-        "mat_name": "UNKNOWN",
+        "mat_name": "",
         "mat_base_color": [1.0, 1.0, 1.0],
         "mat_specular_color": [1.0, 1.0, 1.0],
         "mat_specular": 0.5,
@@ -161,8 +161,8 @@ def material_data(mat):
         "mat_metallic": 0.0,
         "mat_ior": 1.45,
         "mat_alpha": 1.0,
-        "mat_texture": None,
-        "mat_model": "UNKNOWN"
+        "mat_texture": "",
+        "mat_model": ""
     }
 
     if not mat or not mat.use_nodes or not mat.node_tree:
