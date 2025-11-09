@@ -208,7 +208,7 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
         mat_texture = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_model = parse_string(line, file);
       }
     }
     // CYLINDER
@@ -241,7 +241,7 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
         mat_texture = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_model = parse_string(line, file);
       }
     }
     // PLANE
@@ -274,7 +274,7 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
         mat_texture = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_model = parse_string(line, file);
       }
     }
     // CUBE
@@ -307,7 +307,7 @@ bool load_scene_from_file(const std::string& filename,
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
         mat_texture = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_model = parse_string(line, file);
       }
     }
     // POINT_LIGHT
