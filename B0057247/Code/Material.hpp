@@ -26,4 +26,6 @@ class Material {
            const std::vector<double>& specular_color_, double specular_, double specular_mix_,
            double roughness_, double metallic_, double ior_, double alpha_,
            const std::string& texture_, const std::string& model_);
+
+  virtual void print() const = 0;
 };
