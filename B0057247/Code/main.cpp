@@ -66,8 +66,8 @@ int main() {
   // renderer->render_brute();
 
   // render accelerated
-  scene->build();
-  renderer->render_accelerated();
+  // scene->build();
+  // renderer->render_accelerated();
 
   std::cout << "=== Writing objects to json file ===\n";
   std::string output_file = "scene_export_from_cpp.json";

@@ -181,5 +181,12 @@
   "name": "Point.001",
   "location": [0.499728, 0.244071, 1.6745],
   "radiant_intensity": 10.000000
+},
+{
+  "type": "PLANE",
+  "name": "Plane.001",
+  "translation": [-0.35987, 1.07716, -0.191636],
+  "rotation_euler": [0, 0, 0],
+  "scale": [1.18166, 1.18166, 1.18166]
 }
 ]
