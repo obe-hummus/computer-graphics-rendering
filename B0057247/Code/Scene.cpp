@@ -4,17 +4,15 @@
 
 #include "BVH.hpp"
 
-void Scene::add_shape_object(std::shared_ptr<Shape> shape_object) {
-  shape_objects.push_back(shape_object);
-}
+void Scene::add_shape(std::shared_ptr<Shape> shape) { shapes.push_back(shape); }
 
 bool Scene::find_closest_hit(const Ray& ray, Hit& closest_hit) const { return false; }
 
 void Scene::build() {
   std::vector<Shape*> shapePtrs;
-  shapePtrs.reserve(shape_objects.size());
+  shapePtrs.reserve(shapes.size());
 
-  for (auto& s : shape_objects) {
+  for (auto& s : shapes) {
     shapePtrs.push_back(s.get());  // shared_ptr -> raw pointer
   }
 
