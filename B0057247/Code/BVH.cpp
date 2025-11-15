@@ -56,9 +56,9 @@ bool intersectBVH(const BVHNode* node, Ray& ray, Hit& closestHit, double& closes
   bool hitAnything = false;
 
   if (!node->left && !node->right) {
-    for (auto* s : node->shapes) {
-      Hit candidate("candidate", ray, s);
-      if (s->intersect(candidate)) {
+    for (auto* the_shape : node->shapes) {
+      Hit candidate("candidate", ray, the_shape);
+      if (the_shape->intersect(candidate)) {
         if (candidate.distance_along_ray < closestDist) {
           closestDist = candidate.distance_along_ray;
           closestHit = candidate;
