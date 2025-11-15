@@ -4,13 +4,12 @@
 #include "AABB.hpp"
 // #include "Hit.hpp"
 // #include "Material.hpp"
-#include "SceneObject.hpp"
 #include "Transforms.hpp"
 
 class Material;
 class Hit;
 
-class Shape : public SceneObject {
+class Shape {
  public:
   // set to agree with blender's canonical extent
   static constexpr double CANONICAL_EXTENT = 1.0;
