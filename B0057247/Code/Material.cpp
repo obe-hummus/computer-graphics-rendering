@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+#include "MathUtils.hpp"
+
 Material::Material() = default;
 
 Material::Material(const std::string& name_, const std::vector<double>& base_color_,
@@ -18,7 +20,18 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
       ior(ior_),
       alpha(alpha_),
       texture(texture_),
-      model(model_) {}
+      model(model_) {
+  shininess = 200.0 * (1.0 - roughness);
+}
+
+Colour Material::shade(const Hit& hit, const Scene& scene) {
+  std::vector<double> E = {0.0, 0.0, 0.0};
+  std::vector<double> view_direction = MathUtils::scale(hit.the_ray.direction, -1.0);
+
+  // iterate over lights in scene
+
+  return Colour(E[0], E[1], E[2]);
+}
 
 void Material::print() const {
   std::cout << "material: "

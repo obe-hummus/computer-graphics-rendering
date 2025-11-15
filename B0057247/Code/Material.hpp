@@ -14,6 +14,7 @@ class Material {
   double specular = 0.5;
   double specular_mix = 0.5;
   double roughness = 0.5;
+  double shininess = 0.0;
   double metallic = 0.0;
   double ior = 1.45;
   double alpha = 1.0;
@@ -31,7 +32,7 @@ class Material {
            double roughness_, double metallic_, double ior_, double alpha_,
            const std::string& texture_, const std::string& model_);
 
-  // Colour shade(const Hit& hit, const Scene& scene);
+  Colour shade(const Hit& hit, const Scene& scene);
 
   void print() const;
 };
