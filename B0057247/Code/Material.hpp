@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 
+#include "Colour.hpp"
+
 class Material {
  public:
   std::string name = "";
@@ -26,6 +28,8 @@ class Material {
            const std::vector<double>& specular_color_, double specular_, double specular_mix_,
            double roughness_, double metallic_, double ior_, double alpha_,
            const std::string& texture_, const std::string& model_);
+
+  Colour shade();
 
   void print() const;
 };
