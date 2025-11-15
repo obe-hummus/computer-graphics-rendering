@@ -54,6 +54,7 @@ bool Plane::intersect(Hit& hit) const {
   auto diff = MathUtils::subtract(intersection_point_world, hit.the_ray.origin);
   hit.distance_along_ray = MathUtils::length(diff);
 
+  // hit object gets reference to the shape and thus to shape's material properties
   hit.the_shape = this;
 
   return true;
