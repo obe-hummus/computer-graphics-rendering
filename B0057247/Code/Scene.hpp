@@ -28,7 +28,10 @@ class Scene {
 
   bool find_closest_hit(const Ray& ray, Hit& closest_hit) const;
 
-  void build();
-
   bool intersect(Ray& ray, Hit& outHit) const;
+
+  bool is_in_shadow(const std::vector<double>& hit_intersection_point,
+                    const std::vector<double> light_direction) const;
+
+  void build();
 };
