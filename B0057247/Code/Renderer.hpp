@@ -8,11 +8,10 @@
 
 class Renderer {
  public:
-  std::shared_ptr<Camera> camera;
-  std::shared_ptr<Scene> scene;
-  std::shared_ptr<Image> image;
+  const Scene& scene;
+  Image& image;
 
-  Renderer(Camera camera_, std::shared_ptr<Scene> scene_, std::shared_ptr<Image> image_);
+  Renderer(const Scene& scene_, Image& image_);
 
   void render_brute() const;
 

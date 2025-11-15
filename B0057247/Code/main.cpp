@@ -37,10 +37,10 @@ int main() {
   }
 
   // create an image object
-  std::shared_ptr<Image> image = std::make_shared<Image>(1920, 1080, Colour(0.0, 0.0, 0.0));
+  Image image(1920, 1080, Colour(0.0, 0.0, 0.0));
 
   // create renderer object
-  std::shared_ptr<Renderer> renderer = std::make_shared<Renderer>(scene.camera, scene, image);
+  Renderer renderer(scene, image);
 
   // call render method of renderer object
 
@@ -49,7 +49,7 @@ int main() {
 
   // render accelerated
   scene.build();
-  renderer->render_accelerated();
+  renderer.render_accelerated();
 
   std::cout << "=== Writing objects to json file ===\n";
   std::string output_file = "scene_export_from_cpp.json";

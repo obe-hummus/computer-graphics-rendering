@@ -6,15 +6,13 @@
 #include "Colour.hpp"
 #include "Hit.hpp"
 
-Renderer::Renderer(std::shared_ptr<Camera> camera_, std::shared_ptr<Scene> scene_,
-                   std::shared_ptr<Image> image_)
-    : camera(std::move(camera_)), scene(std::move(scene_)), image(std::move(image_)) {}
+Renderer::Renderer(const Scene& scene_, Image& image_) : scene(scene_), image(image_) {}
 
 void Renderer::render_brute() const {
   auto start = std::chrono::high_resolution_clock::now();
 
-  const int camera_width = camera->resolution_x;
-  const int camera_height = camera->resolution_y;
+  const int camera_width = scene.camera.resolution_x;
+  const int camera_height = scene.camera.resolution_y;
 
   for (int y = 0; y < camera_height; y++) {
     for (int x = 0; x < camera_width; x++) {
@@ -23,15 +21,15 @@ void Renderer::render_brute() const {
       const float py = static_cast<float>(y) + 0.5f;
 
       // make a ray from the camera through this pixel
-      Ray the_ray = camera->pixel_to_ray(px, py);
+      Ray the_ray = scene.camera.pixel_to_ray(px, py);
 
       double smallest_hit_distance_to_camera = INFINITY;
       Hit closest_hit_to_camera("", the_ray, nullptr);
       int closest_hit_shape_index = 0;
 
       // iterate over all shape-objects in scene
-      for (size_t i = 0; i < scene->shape_objects.size(); i++) {
-        const auto& shape = scene->shape_objects[i];
+      for (size_t i = 0; i < scene.shapes.size(); i++) {
+        const auto& shape = scene.shapes[i];
 
         // hit properties set in intersect method
         Hit hit("candidate", the_ray, shape.get());
@@ -59,7 +57,7 @@ void Renderer::render_brute() const {
       // };
 
       // write pixel
-      image->set_pixel(x, y, pixel_colour);
+      image.set_pixel(x, y, pixel_colour);
     }
   }
 
@@ -69,14 +67,14 @@ void Renderer::render_brute() const {
   std::cout << "Render time *without* acceleration hierarchy: " << elapsed.count() << " seconds\n";
 
   // write image to file
-  image->save("../Textures/rendered_image.ppm", false);
+  image.save("../Textures/rendered_image.ppm", false);
 }
 
 void Renderer::render_accelerated() const {
   auto start = std::chrono::high_resolution_clock::now();
 
-  const int camera_width = camera->resolution_x;
-  const int camera_height = camera->resolution_y;
+  const int camera_width = scene.camera.resolution_x;
+  const int camera_height = scene.camera.resolution_y;
 
   for (int y = 0; y < camera_height; y++) {
     for (int x = 0; x < camera_width; x++) {
@@ -85,9 +83,9 @@ void Renderer::render_accelerated() const {
       const float py = static_cast<float>(y) + 0.5f;
 
       // make a ray from the camera through this pixel
-      Ray the_ray = camera->pixel_to_ray(px, py);
+      Ray the_ray = scene.camera.pixel_to_ray(px, py);
       Hit hit("hit", the_ray, nullptr);
-      bool found = scene->intersect(the_ray, hit);
+      bool found = scene.intersect(the_ray, hit);
       Colour pixel_colour(30, 30, 30);
       if (found && hit.the_shape != nullptr) {
         // hit object holds surface normal and pointer to shape
@@ -97,7 +95,7 @@ void Renderer::render_accelerated() const {
       }
 
       // write pixel
-      image->set_pixel(x, y, pixel_colour);
+      image.set_pixel(x, y, pixel_colour);
     }
   }
 
@@ -107,15 +105,15 @@ void Renderer::render_accelerated() const {
   std::cout << "Render time *with* acceleration hierarchy: " << elapsed.count() << " seconds\n";
 
   // write image to file
-  image->save("../Textures/rendered_image.ppm", false);
+  image.save("../Textures/rendered_image.ppm", false);
 }
 
 void Renderer::print() const {
   std::cout << "Renderer state: start\n";
   std::cout << std::endl;
   std::cout << "Camera properties:\n";
-  this->camera->print();
-  std::cout << "Number of shapes in scene:  " << this->scene->shape_objects.size() << "\n";
+  scene.camera.print();
+  std::cout << "Number of shapes in scene:  " << scene.shapes.size() << "\n";
   std::cout << std::endl;
   std::cout << "Renderer state: end\n";
   std::cout << std::endl;
