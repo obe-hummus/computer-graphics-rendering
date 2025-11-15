@@ -32,6 +32,13 @@ inline std::vector<double> normalize(const std::vector<double>& v) {
   if (len == 0.0) return {0.0, 0.0, 0.0};
   return {v[0] / len, v[1] / len, v[2] / len};
 }
+
+inline std::vector<double> reflect(const std::vector<double>& incident,
+                                   const std::vector<double>& normal) {
+  double d = dot(incident, normal);
+  return subtract(incident, scale(normal, 2.0 * d));
+}
+
 }  // namespace MathUtils
 
 #endif

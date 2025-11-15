@@ -109,6 +109,10 @@ void Renderer::render_accelerated() const {
   image.save("../Textures/rendered_image.ppm", false);
 }
 
+Colour trace_ray(const Ray& ray, int depth = 0) {
+
+};
+
 void Renderer::print() const {
   std::cout << "Renderer state: start\n";
   std::cout << std::endl;
