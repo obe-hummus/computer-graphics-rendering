@@ -20,7 +20,7 @@ int main() {
 
   // import scene objects exported from blender
   std::cout << "=== Importing scene objects... ===\n";
-  Scene scene = load_scene_from_file("../ASCII/scene_exported_from_blender.json");
+  Scene scene = load_scene_from_file("../ASCII/scene_export_from_blender.json");
   std::cout << std::endl;
 
   // print camera
