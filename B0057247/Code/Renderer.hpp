@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Camera.hpp"
+#include "Colour.hpp"
 #include "Hit.hpp"
 #include "Image.hpp"
 #include "Ray.hpp"
@@ -16,6 +17,8 @@ class Renderer {
   void render_brute() const;
 
   void render_accelerated() const;
+
+  Colour trace_ray(const Ray& ray, int depth = 0) const;
 
   void print() const;
 };
