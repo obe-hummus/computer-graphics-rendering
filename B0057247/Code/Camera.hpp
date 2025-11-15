@@ -3,12 +3,11 @@
 #include <vector>
 
 #include "Ray.hpp"
-#include "SceneObject.hpp"
 #include "Transforms.hpp"
 
 // class Cylinder;  // forward declaration
 
-class Camera : public SceneObject {
+class Camera {
  public:
   std::string name;
   std::vector<double> translation;
@@ -49,5 +48,5 @@ class Camera : public SceneObject {
 
   Ray pixel_to_ray(float px, float py) const;
 
-  void print() const override;
+  void print() const;
 };

@@ -7,20 +7,6 @@
 #include "MathUtils.hpp"
 #include "Ray.hpp"
 
-// Camera::Camera(const std::string& name, const std::vector<double>& translation_,
-//                const std::vector<double>& rotation_euler_, double focal_length_,
-//                double sensor_width_, double sensor_height_, int resolution_x_, int resolution_y_)
-//     : name(name),
-//       translation(translation_),
-//       rotation_euler(rotation_euler_),
-//       focal_length(focal_length_),
-//       sensor_width(sensor_width_),
-//       sensor_height(sensor_height_),
-//       resolution_x(resolution_x_),
-//       resolution_y(resolution_y_) {
-//   transform = Transform(translation, rotation_euler, {1.0, 1.0, 1.0});
-// }
-
 Camera::Camera(const std::string& name_, const std::vector<double>& translation_,
                const std::vector<double>& rotation_euler_, double focal_length_,
                double sensor_width_, double sensor_height_, int resolution_x_, int resolution_y_,
