@@ -5,9 +5,8 @@
 #include <string>
 #include <vector>
 
-#include "SceneObject.hpp"
+#include "Scene.hpp"
 
-bool load_scene_from_file(const std::string& filename,
-                          std::vector<std::shared_ptr<SceneObject>>& scene_objects);
+Scene load_scene_from_file(const std::string& filename);
 
 #endif

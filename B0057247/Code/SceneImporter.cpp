@@ -95,12 +95,13 @@ std::vector<double> parse_array(const std::string& first_line, std::ifstream& fi
 }
 }  // namespace
 
-bool load_scene_from_file(const std::string& filename,
-                          std::vector<std::shared_ptr<SceneObject>>& scene_objects) {
+Scene load_scene_from_file(const std::string& filename) {
+  Scene scene;
+
   std::ifstream file(filename);
   if (!file.is_open()) {
     std::cerr << "Error: Could not open file " << filename << "\n";
-    return false;
+    return scene;
   }
 
   std::string line;
@@ -387,52 +388,48 @@ bool load_scene_from_file(const std::string& filename,
     // End of object
     if (line == "}" || line == "},") {
       if (!current_type.empty() && !current_name.empty()) {
-        // Material mat;
-        // mat.name = mat_name;
-        // mat.base_color = mat_base_color;
-        // mat.specular_color = mat_specular_color;
-        // mat.specular = mat_specular;
-        // mat.specular_mix = mat_specular_mix;
-        // mat.roughness = mat_roughness;
-        // mat.metallic = mat_metallic;
-        // mat.ior = mat_ior;
-        // mat.alpha = mat_alpha;
-        // mat.texture = mat_texture;
-        // mat.model = mat_model;
+        if (current_type == "SPHERE" || current_type == "CYLINDER" || current_type == "PLANE" ||
+            current_type == "CUBE") {
+          // build material
+          auto mat = std::make_shared<Material>();
+          mat->name = mat_name;
+          mat->base_color = mat_base_color;
+          mat->specular_color = mat_specular_color;
+          mat->specular = mat_specular;
+          mat->specular_mix = mat_specular_mix;
+          mat->roughness = mat_roughness;
+          mat->metallic = mat_metallic;
+          mat->ior = mat_ior;
+          mat->alpha = mat_alpha;
+          mat->texture = mat_texture;
+          mat->model = mat_model;
+          // add material to scene
+          scene.add_material(mat);
 
-        auto mat = std::make_shared<Material>();
-        mat->name = mat_name;
-        mat->base_color = mat_base_color;
-        mat->specular_color = mat_specular_color;
-        mat->specular = mat_specular;
-        mat->specular_mix = mat_specular_mix;
-        mat->roughness = mat_roughness;
-        mat->metallic = mat_metallic;
-        mat->ior = mat_ior;
-        mat->alpha = mat_alpha;
-        mat->texture = mat_texture;
-        mat->model = mat_model;
-        if (current_type == "SPHERE") {
-          scene_objects.push_back(std::make_shared<Sphere>(
-              current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
-        } else if (current_type == "CYLINDER") {
-          scene_objects.push_back(std::make_shared<Cylinder>(
-              current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
-        } else if (current_type == "PLANE") {
-          scene_objects.push_back(std::make_shared<Plane>(
-              current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
-        } else if (current_type == "CUBE") {
-          scene_objects.push_back(std::make_shared<Cube>(current_name, next_shape_id++, translation,
-                                                         rotation_euler, scale, mat.get()));
-        } else if (current_type == "CAMERA") {
+          if (current_type == "SPHERE") {
+            scene.shapes.push_back(std::make_shared<Sphere>(
+                current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
+          } else if (current_type == "CYLINDER") {
+            scene.shapes.push_back(std::make_shared<Cylinder>(
+                current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
+          } else if (current_type == "PLANE") {
+            scene.shapes.push_back(std::make_shared<Plane>(
+                current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
+          } else if (current_type == "CUBE") {
+            scene.shapes.push_back(std::make_shared<Cube>(
+                current_name, next_shape_id++, translation, rotation_euler, scale, mat.get()));
+          }
+        }
+
+        else if (current_type == "CAMERA") {
           std::cout << "Creating object: CAMERA" << std::endl;
-          scene_objects.push_back(std::make_shared<Camera>(
-              current_name, translation, rotation_euler, focal_length, sensor_width, sensor_height,
-              resolution_x, resolution_y, sensor_fit, fov_x_rad, fov_y_rad, shift_x, shift_y,
-              clip_start, clip_end, matrix_world));
+          scene.camera =
+              Camera(current_name, translation, rotation_euler, focal_length, sensor_width,
+                     sensor_height, resolution_x, resolution_y, sensor_fit, fov_x_rad, fov_y_rad,
+                     shift_x, shift_y, clip_start, clip_end, matrix_world);
           std::cout << "Created object: CAMERA" << std::endl;
         } else if (current_type == "POINT_LIGHT") {
-          scene_objects.push_back(
+          scene.point_lights.push_back(
               std::make_shared<PointLight>(current_name, location, radiant_intensity));
         }
 
@@ -464,11 +461,11 @@ bool load_scene_from_file(const std::string& filename,
     }
   }
 
-  if (scene_objects.empty()) {
-    std::cout << "⚠️ No objects found in the scene.\n";
+  if (scene.shapes.empty()) {
+    std::cout << "⚠️ No shapes found in the scene.\n";
   } else {
-    std::cout << "✅ Scene loaded successfully. Objects: " << scene_objects.size() << "\n";
+    std::cout << "✅ Scene loaded successfully. Shapes: " << scene.shapes.size() << "\n";
   }
 
-  return true;
+  return scene;
 }

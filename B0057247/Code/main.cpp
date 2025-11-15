@@ -20,11 +20,7 @@ int main() {
 
   // import scene objects exported from blender
   std::cout << "=== Importing scene objects... ===\n";
-  std::vector<std::shared_ptr<SceneObject>> scene_objects;
-  if (!load_scene_from_file("../ASCII/scene_export_from_blender.json", scene_objects)) {
-    std::cerr << "❌ Failed to load scene file.\n";
-    return 1;
-  }
+  Scene scene = load_scene_from_file("../ASCII/scene_exported_from_blender.json");
   std::cout << std::endl;
 
   for (const auto& obj : scene_objects) {
