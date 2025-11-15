@@ -10,8 +10,7 @@ Hit::Hit(const std::string& name_, const Ray& ray_, const Shape* shape_)
       the_shape(shape_),
       intersection_point(),
       distance_along_ray(0.0),
-      surface_normal(),
-      material(nullptr) {}
+      surface_normal() {}
 
 void Hit::print() const {
   std::cout << "Hit: " << name;
@@ -23,8 +22,4 @@ void Hit::print() const {
     std::cout << " intersection_point: (unset)";
   }
   std::cout << " distance_along_ray: " << distance_along_ray << "\n";
-  if (material != nullptr) {
-    std::cout << " material: \n";
-    material->print();
-  }
 }

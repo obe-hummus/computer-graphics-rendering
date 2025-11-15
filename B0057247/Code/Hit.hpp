@@ -16,7 +16,6 @@ class Hit : public SceneObject {
   std::vector<double> intersection_point;
   double distance_along_ray;
   std::vector<double> surface_normal;
-  Material* material;
 
   Hit(const std::string& name_, const Ray& ray_, const Shape* shape_);
 

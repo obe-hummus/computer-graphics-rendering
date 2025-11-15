@@ -56,7 +56,6 @@ bool Plane::intersect(Hit& hit) const {
 
   // hit object gets reference to the shape
   hit.the_shape = this;
-
   return true;
 }
 
