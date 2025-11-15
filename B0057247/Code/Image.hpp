@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "Pixel.hpp"
+#include "Colour.hpp"
 
 class Image {
  public:

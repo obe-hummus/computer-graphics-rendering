@@ -3,6 +3,7 @@
 #include <chrono>
 #include <iostream>
 
+#include "Colour.hpp"
 #include "Hit.hpp"
 
 Renderer::Renderer(std::shared_ptr<Camera> camera_, std::shared_ptr<Scene> scene_,

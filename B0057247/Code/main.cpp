@@ -4,9 +4,9 @@
 #include <vector>
 
 #include "Camera.hpp"
+#include "Colour.hpp"
 #include "Cylinder.hpp"
 #include "Image.hpp"
-#include "Pixel.hpp"
 #include "PointLight.hpp"
 #include "Ray.hpp"
 #include "Renderer.hpp"

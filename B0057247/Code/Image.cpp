@@ -3,7 +3,7 @@
 #include <iostream>
 #include <limits>
 
-#include "Pixel.hpp"
+#include "Colour.hpp"
 
 // constructor
 Image::Image(const std::string& filename) { load(filename); }
