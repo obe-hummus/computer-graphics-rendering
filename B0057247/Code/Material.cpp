@@ -25,16 +25,43 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
 }
 
 Colour Material::shade(const Hit& hit, const Scene& scene) {
-  std::vector<double> E = {0.0, 0.0, 0.0};
+  std::vector<double> outgoing_radiance = {0.0, 0.0, 0.0};
   std::vector<double> view_direction = MathUtils::scale(hit.the_ray.direction, -1.0);
 
   // iterate over lights in scene
-  for (auto point_light : scene.point_lights) {
+  for (const auto& point_light : scene.point_lights) {
+    // direction and distance from surface to light
     std::vector<double> light_direction =
         MathUtils::normalize(MathUtils::subtract(point_light->location, hit.intersection_point));
-  }
+    double light_distance = MathUtils::length(light_direction);
 
-  return Colour(E[0], E[1], E[2]);
+    // shadow test
+    if (scene.is_in_shadow(hit.intersection_point, light_direction, light_distance))
+      continue;  // this light does not contribute
+
+    // diffuse term
+    double normal_dot_light_direction =
+        std::max(0.0, MathUtils::dot(hit.surface_normal, light_direction));
+
+    std::vector<double> diffuse = MathUtils::scale(base_color, kd() * normal_dot_light_direction);
+
+    // Blinn-Phong specular term
+    std::vector<double> half_vector =
+        MathUtils::normalize(MathUtils::add(light_direction, view_direction));
+
+    double normal_dot_half_vector = std::max(0.0, MathUtils::dot(hit.surface_normal, half_vector));
+
+    double specular_factor = std::pow(normal_dot_half_vector, shininess);
+
+    std::vector<double> specular = MathUtils::scale(specular_color, ks() * specular_factor);
+
+    // light contribution
+    std::vector<double> light_contribution =
+        MathUtils::scale(MathUtils::add(diffuse, specular), point_light->radiant_intensity);
+    outgoing_radiance = MathUtils::add(outgoing_radiance, light_contribution);
+  }
+  // return colour
+  return Colour(outgoing_radiance[0], outgoing_radiance[1], outgoing_radiance[2]);
 }
 
 void Material::print() const {
