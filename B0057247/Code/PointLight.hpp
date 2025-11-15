@@ -2,9 +2,7 @@
 #include <string>
 #include <vector>
 
-#include "SceneObject.hpp"
-
-class PointLight : public SceneObject {
+class PointLight {
  public:
   std::string name;
   std::vector<double> location;
