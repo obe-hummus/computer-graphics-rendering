@@ -17,6 +17,7 @@ class Scene {
   std::vector<std::shared_ptr<Shape>> shapes;
   std::vector<std::shared_ptr<Material>> materials;
   std::unique_ptr<BVHNode> bvhRoot;
+  Colour background_colour = Colour(30, 30, 30);
 
   Scene() = default;
 
@@ -28,7 +29,7 @@ class Scene {
 
   bool find_closest_hit(const Ray& ray, Hit& closest_hit) const;
 
-  bool intersect(Ray& ray, Hit& outHit) const;
+  bool intersect(const Ray& ray, Hit& outHit) const;
 
   bool is_in_shadow(const std::vector<double>& hit_intersection_point,
                     const std::vector<double> light_direction, double max_distance) const;

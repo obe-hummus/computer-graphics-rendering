@@ -15,7 +15,7 @@ void Scene::add_material(std::shared_ptr<Material> material) { materials.push_ba
 
 bool Scene::find_closest_hit(const Ray& ray, Hit& closest_hit) const { return false; }
 
-bool Scene::intersect(Ray& ray, Hit& outHit) const {
+bool Scene::intersect(const Ray& ray, Hit& outHit) const {
   double closestDist = INFINITY;
   return intersectBVH(bvhRoot.get(), ray, outHit, closestDist);
 }

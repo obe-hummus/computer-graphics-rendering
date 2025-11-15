@@ -16,4 +16,4 @@ struct BVHNode {
 
 std::unique_ptr<BVHNode> buildBVH(std::vector<Shape*>& shapes, int maxShapesPerLeaf = 2);
 
-bool intersectBVH(const BVHNode* node, Ray& ray, Hit& closestHit, double& closestDist);
+bool intersectBVH(const BVHNode* node, const Ray& ray, Hit& closestHit, double& closestDist);

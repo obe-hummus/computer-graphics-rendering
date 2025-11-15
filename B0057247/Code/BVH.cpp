@@ -47,7 +47,7 @@ std::unique_ptr<BVHNode> buildBVH(std::vector<Shape*>& shapes, int maxShapesPerL
 }
 
 // ✅ Recursive ray intersection
-bool intersectBVH(const BVHNode* node, Ray& ray, Hit& closestHit, double& closestDist) {
+bool intersectBVH(const BVHNode* node, const Ray& ray, Hit& closestHit, double& closestDist) {
   // if (!node->box.intersect(ray, 0.0, closestDist)) return false;
   if (!node->box.intersect(ray, -std::numeric_limits<double>::infinity(),
                            std::numeric_limits<double>::infinity()))

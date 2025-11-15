@@ -109,8 +109,20 @@ void Renderer::render_accelerated() const {
   image.save("../Textures/rendered_image.ppm", false);
 }
 
-Colour trace_ray(const Ray& ray, int depth = 0) {
+Colour Renderer::trace_ray(const Ray& ray, int depth = 0) const {
+  const int MAX_DEPTH = 4;
+  if (depth > MAX_DEPTH) {
+    return scene.background_colour;
+  }
 
+  Hit hit("trace", ray, nullptr);
+
+  if (!scene.intersect(ray, hit) || hit.the_shape == nullptr) {
+    return scene.background_colour;
+  }
+
+  // local shading (Blinn-Phong)
+  Colour local_colour = hit.material->shade(hit, scene);
 };
 
 void Renderer::print() const {
