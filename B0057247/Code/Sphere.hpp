@@ -7,7 +7,7 @@ class Sphere : public Shape {
  public:
   Sphere(const std::string& name_, int id_, const std::vector<double>& translation_,
          const std::vector<double>& rotation_euler_, const std::vector<double>& scale_,
-         const Material& mat_);
+         Material* mat_);
 
   virtual bool intersect(Hit& hit) const override;
 

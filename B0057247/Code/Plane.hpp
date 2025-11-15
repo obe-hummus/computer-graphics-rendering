@@ -6,8 +6,7 @@
 class Plane : public Shape {
  public:
   Plane(const std::string& name_, int id_, const std::vector<double>& translation_,
-        const std::vector<double>& rotation_, const std::vector<double>& scale_,
-        const Material& mat_);
+        const std::vector<double>& rotation_, const std::vector<double>& scale_, Material* mat_);
 
   virtual bool intersect(Hit& hit) const override;
 

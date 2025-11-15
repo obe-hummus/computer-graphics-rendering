@@ -45,18 +45,18 @@ void Renderer::render_brute() const {
         }
       }
 
-      // // colour shapes with primary colours
-      // Colour pixel_colour(0, 0, 0);
-      // if (closest_hit_to_camera.the_shape != nullptr) {
-      //   int idx = closest_hit_shape_index + 1;
-      //   pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
-      // };
-
-      // do shading of pixel
+      // colour shapes with primary colours
       Colour pixel_colour(0, 0, 0);
       if (closest_hit_to_camera.the_shape != nullptr) {
-        // call hit->shape->material->shade()
+        int idx = closest_hit_shape_index + 1;
+        pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
       };
+
+      // // do shading of pixel
+      // Colour pixel_colour(0, 0, 0);
+      // if (closest_hit_to_camera.the_shape != nullptr) {
+      //   // call hit->shape->material->shade()
+      // };
 
       // write pixel
       image->set_pixel(x, y, pixel_colour);

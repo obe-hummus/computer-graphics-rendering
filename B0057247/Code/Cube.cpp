@@ -6,7 +6,7 @@
 
 Cube::Cube(const std::string& name_, int id_, const std::vector<double>& translation_,
            const std::vector<double>& rotation_euler_, const std::vector<double>& scale_,
-           const Material& mat_)
+           Material* mat_)
     : Shape(name_, "CUBE", id_, translation_, rotation_euler_, scale_, mat_) {}
 
 bool Cube::intersect(Hit& hit) const {

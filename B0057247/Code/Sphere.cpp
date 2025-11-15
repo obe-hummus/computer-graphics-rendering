@@ -2,11 +2,13 @@
 
 #include <iostream>
 
+#include "Hit.hpp"
+#include "Material.hpp"
 #include "MathUtils.hpp"
 
 Sphere::Sphere(const std::string& name_, int id_, const std::vector<double>& translation_,
                const std::vector<double>& rotation_euler_, const std::vector<double>& scale_,
-               const Material& mat_)
+               Material* mat_)
     : Shape(name_, "SPHERE", id_, translation_, rotation_euler_, scale_, mat_) {}
 
 bool Sphere::intersect(Hit& hit) const {

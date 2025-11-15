@@ -2,12 +2,14 @@
 
 #include <iostream>
 
+#include "Hit.hpp"
+#include "Material.hpp"
 #include "MathUtils.hpp"
 #include "Transforms.hpp"
 
 Plane::Plane(const std::string& name_, int id_, const std::vector<double>& translation_,
              const std::vector<double>& rotation_, const std::vector<double>& scale_,
-             const Material& mat_)
+             Material* mat_)
     : Shape(name_, "PLANE", id_, translation_, rotation_, scale_, mat_) {}
 
 bool Plane::intersect(Hit& hit) const {

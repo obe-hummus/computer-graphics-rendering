@@ -2,11 +2,12 @@
 #include <string>
 #include <vector>
 
-#include "Material.hpp"
+// #include "Material.hpp"
 #include "Ray.hpp"
 #include "SceneObject.hpp"
 
 class Shape;
+class Material;
 
 class Hit : public SceneObject {
  public:

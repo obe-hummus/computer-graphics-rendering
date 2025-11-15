@@ -3,12 +3,14 @@
 #include <iostream>
 #include <limits>
 
+#include "Hit.hpp"
+#include "Material.hpp"
 #include "MathUtils.hpp"
 #include "Transforms.hpp"
 
 Cylinder::Cylinder(const std::string& name_, int id_, const std::vector<double>& translation_,
                    const std::vector<double>& rotation_euler_, const std::vector<double>& scale_,
-                   const Material& mat_)
+                   Material* mat_)
     : Shape(name_, "CYLINDER", id_, translation_, rotation_euler_, scale_, mat_) {}
 
 bool Cylinder::intersect(Hit& hit) const {

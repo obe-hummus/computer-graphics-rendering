@@ -2,6 +2,7 @@
 
 #include <iostream>
 
+#include "Material.hpp"
 #include "Shape.hpp"
 
 Hit::Hit(const std::string& name_, const Ray& ray_, const Shape* shape_)

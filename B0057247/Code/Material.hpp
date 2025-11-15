@@ -31,7 +31,7 @@ class Material {
            double roughness_, double metallic_, double ior_, double alpha_,
            const std::string& texture_, const std::string& model_);
 
-  Colour shade(const Hit& hit, const Scene& scene);
+  // Colour shade(const Hit& hit, const Scene& scene);
 
   void print() const;
 };

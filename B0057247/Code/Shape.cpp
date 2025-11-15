@@ -2,7 +2,7 @@
 
 Shape::Shape(const std::string& name_, const std::string& type_, int id_,
              const std::vector<double>& translation_, const std::vector<double>& rotation_euler_,
-             const std::vector<double>& scale_, const Material& mat_)
+             const std::vector<double>& scale_, Material* mat_)
     : name(name_),
       type(type_),
       id(id_),
