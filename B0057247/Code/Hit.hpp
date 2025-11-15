@@ -4,12 +4,11 @@
 
 // #include "Material.hpp"
 #include "Ray.hpp"
-#include "SceneObject.hpp"
 
 class Shape;
 class Material;
 
-class Hit : public SceneObject {
+class Hit {
  public:
   std::string name;
   Ray the_ray;
@@ -21,5 +20,5 @@ class Hit : public SceneObject {
 
   Hit(const std::string& name_, const Ray& ray_, const Shape* shape_);
 
-  void print() const override;
+  void print() const;
 };
