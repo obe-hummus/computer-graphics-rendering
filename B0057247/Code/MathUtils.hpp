@@ -39,6 +39,37 @@ inline std::vector<double> reflect(const std::vector<double>& incident,
   return subtract(incident, scale(normal, 2.0 * d));
 }
 
+inline bool refract(const std::vector<double>& incident, const std::vector<double>& normal,
+                    double eta,                          // n1/n2
+                    std::vector<double>& refracted_out)  // OUTPUT
+{
+  double cosi = std::clamp(dot(incident, normal), -1.0, 1.0);
+  double k = 1.0 - eta * eta * (1.0 - cosi * cosi);
+
+  if (k < 0.0) {
+    return false;  // total internal reflection
+  }
+
+  // r = η * I − (η * cosi + sqrt(k)) * N
+  std::vector<double> term1 = scale(incident, eta);
+  std::vector<double> term2 = scale(normal, eta * cosi + std::sqrt(k));
+
+  refracted_out = subtract(term1, term2);
+  return true;
+}
+
+inline double fresnel_schlick(double cos_theta, double ior) {
+  // Clamp input to valid range
+  cos_theta = std::clamp(cos_theta, -1.0, 1.0);
+
+  // Compute base reflectivity F₀ = ((n1 - n2) / (n1 + n2))²
+  double r0 = (1.0 - ior) / (1.0 + ior);
+  r0 = r0 * r0;
+
+  // Schlick approximation: F = F0 + (1 - F0)*(1 - cosθ)^5
+  return r0 + (1.0 - r0) * std::pow(1.0 - std::abs(cos_theta), 5.0);
+}
+
 }  // namespace MathUtils
 
 #endif
