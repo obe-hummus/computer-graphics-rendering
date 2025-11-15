@@ -55,7 +55,7 @@ int main() {
   }
 
   // create an image object
-  std::shared_ptr<Image> image = std::make_shared<Image>(1920, 1080, Pixel(0.0, 0.0, 0.0));
+  std::shared_ptr<Image> image = std::make_shared<Image>(1920, 1080, Colour(0.0, 0.0, 0.0));
 
   // create renderer object
   std::shared_ptr<Renderer> renderer = std::make_shared<Renderer>(camera_ptr, scene, image);

@@ -8,7 +8,7 @@
 // constructor
 Image::Image(const std::string& filename) { load(filename); }
 
-Image::Image(int width_, int height_, Pixel fill)
+Image::Image(int width_, int height_, Colour fill)
     : width(width_), height(height_), pixels(width_ * height_, fill) {}
 
 // public methods
@@ -57,9 +57,9 @@ bool Image::save(const std::string& filename, bool binary) const {
   }
 }
 
-Pixel Image::get_pixel(int x, int y) const { return pixels[y * width + x]; }
+Colour Image::get_pixel(int x, int y) const { return pixels[y * width + x]; }
 
-void Image::set_pixel(int x, int y, const Pixel& p) { pixels[y * width + x] = p; }
+void Image::set_pixel(int x, int y, const Colour& p) { pixels[y * width + x] = p; }
 
 bool Image::read_ascii_ppm(std::ifstream& file) {
   file >> width >> height >> max_value;
@@ -81,7 +81,7 @@ bool Image::write_ascii_ppm(std::ofstream& file) const {
   file << max_value << "\n";
 
   for (int i = 0; i < width * height; ++i) {
-    const Pixel& p = pixels[i];
+    const Colour& p = pixels[i];
     file << static_cast<int>(p.r) << " " << static_cast<int>(p.g) << " " << static_cast<int>(p.b)
          << "\n";
   }
