@@ -28,10 +28,10 @@ bool Scene::is_in_shadow(const std::vector<double>& hit_intersection_point,
   Hit shadow_hit("shadow", shadow_ray, nullptr);
   if (intersect(shadow_ray, shadow_hit)) {
     if (shadow_hit.distance_along_ray < max_distance) {
-      return true;
+      return true;  // blocker before the light
     }
   }
-  return false;
+  return false;  // clear path to light
 };
 
 void Scene::build() {
