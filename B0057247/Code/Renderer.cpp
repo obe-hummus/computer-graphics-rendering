@@ -90,8 +90,9 @@ void Renderer::render_accelerated() const {
       if (found && hit.the_shape != nullptr) {
         // hit object holds surface normal and pointer to shape
         // so it has all info to colour pixel
-        int idx = hit.the_shape->id;
-        pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
+        // int idx = hit.the_shape->id;
+        // pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
+        pixel_colour = hit.material->shade(hit, scene);
       }
 
       // write pixel

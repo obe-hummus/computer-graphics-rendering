@@ -6,6 +6,8 @@
 #include "Hit.hpp"
 #include "Scene.hpp"
 
+class Scene;
+
 class Material {
  public:
   std::string name = "";
