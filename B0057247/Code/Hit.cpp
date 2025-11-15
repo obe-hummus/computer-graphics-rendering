@@ -22,4 +22,7 @@ void Hit::print() const {
     std::cout << " intersection_point: (unset)";
   }
   std::cout << " distance_along_ray: " << distance_along_ray << "\n";
+  if (material != nullptr) {
+    material->print();
+  }
 }

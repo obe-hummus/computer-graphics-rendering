@@ -56,6 +56,7 @@ bool Plane::intersect(Hit& hit) const {
 
   // hit object gets reference to the shape
   hit.the_shape = this;
+  hit.material = hit.the_shape->material;
   return true;
 }
 
@@ -102,6 +103,9 @@ void Plane::print() const {
             << rotation_euler[2] << ")"
             << ", scaleVec=(" << scale[0] << "," << scale[1] << "," << scale[2] << ")"
             << "\n";
-  material.print();
+  if (material != nullptr) {
+    material->print();
+  }
+
   std::cout << std::endl;
 }

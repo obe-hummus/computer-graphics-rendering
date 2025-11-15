@@ -117,6 +117,8 @@ void Cube::print() const {
             << ", rotation: (" << rotation_euler[0] << "," << rotation_euler[1] << ","
             << rotation_euler[2] << ")"
             << ", scale: (" << scale[0] << "," << scale[1] << "," << scale[2] << ")\n";
-  material.print();
+  if (material != nullptr) {
+    material->print();
+  }
   std::cout << std::endl;
 }

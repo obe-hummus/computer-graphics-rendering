@@ -3,6 +3,8 @@
 #include <vector>
 
 #include "Colour.hpp"
+#include "Hit.hpp"
+#include "Scene.hpp"
 
 class Material {
  public:
@@ -29,7 +31,7 @@ class Material {
            double roughness_, double metallic_, double ior_, double alpha_,
            const std::string& texture_, const std::string& model_);
 
-  Colour shade();
+  Colour shade(const Hit& hit, const Scene& scene);
 
   void print() const;
 };
