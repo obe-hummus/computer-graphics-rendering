@@ -29,6 +29,10 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
   std::vector<double> view_direction = MathUtils::scale(hit.the_ray.direction, -1.0);
 
   // iterate over lights in scene
+  for (auto point_light : scene.point_lights) {
+    std::vector<double> light_direction =
+        MathUtils::normalize(MathUtils::subtract(point_light->location, hit.intersection_point));
+  }
 
   return Colour(E[0], E[1], E[2]);
 }
