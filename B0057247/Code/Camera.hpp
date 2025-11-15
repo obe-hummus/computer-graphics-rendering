@@ -35,7 +35,7 @@ class Camera {
   // full camera world transform matrix from Blender
   std::array<std::array<double, 4>, 4> matrix_world;
 
-  Camera();
+  Camera() = default;
   // Camera(const std::string& name, const std::vector<double>& translation,
   //        const std::vector<double>& rotation_euler, double focal_length, double sensor_width,
   //        double sensor_height, int resolution_x, int resolution_y);

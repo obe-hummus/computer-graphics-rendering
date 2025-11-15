@@ -22,6 +22,8 @@ class Shape {
   Transform transform;
   Material* material;
 
+  virtual ~Shape() = default;
+
   Shape(const std::string& name_, const std::string& type_, int id_,
         const std::vector<double>& translation_, const std::vector<double>& rotation_euler_,
         const std::vector<double>& scale_, Material* material_);
