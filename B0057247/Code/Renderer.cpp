@@ -86,7 +86,7 @@ void Renderer::render_accelerated() const {
       Ray the_ray = scene.camera.pixel_to_ray(px, py);
       Hit hit("hit", the_ray, nullptr);
       bool found = scene.intersect(the_ray, hit);
-      Colour pixel_colour(30, 30, 30);
+      Colour pixel_colour(0, 0, 0);
       if (found && hit.the_shape != nullptr) {
         // hit object holds surface normal and pointer to shape
         // so it has all info to colour pixel
