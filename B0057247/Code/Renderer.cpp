@@ -5,6 +5,7 @@
 
 #include "Colour.hpp"
 #include "Hit.hpp"
+#include "MathUtils.hpp"
 
 Renderer::Renderer(const Scene& scene_, Image& image_) : scene(scene_), image(image_) {}
 
@@ -123,6 +124,24 @@ Colour Renderer::trace_ray(const Ray& ray, int depth = 0) const {
 
   // local shading (Blinn-Phong)
   Colour local_colour = hit.material->shade(hit, scene);
+
+  // reflection
+  Colour reflected_colour(0, 0, 0);
+
+  if (hit.material->specular > 0.0) {
+    // compute reflected ray
+    std::vector<double> reflected_ray_direction =
+        MathUtils::normalize(MathUtils::reflect(ray.direction, hit.surface_normal));
+
+    // offset ray origin to avoid acne
+    std::vector<double> ray_origin_offset =
+        MathUtils::add(hit.intersection_point, MathUtils::scale(reflected_ray_direction, 1e-4));
+
+    Ray reflected_ray("reflected_ray", ray_origin_offset, reflected_ray_direction);
+
+    reflected_colour = trace_ray(reflected_ray, depth + 1 * hit.material->specular);
+  }
+  return local_colour + reflected_colour;
 };
 
 void Renderer::print() const {
