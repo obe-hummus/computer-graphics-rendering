@@ -20,7 +20,7 @@ class Scene {
 
   Scene() = default;
 
-  void add_light(std::shared_ptr<PointLight> point_light);
+  void add_point_light(std::shared_ptr<PointLight> point_light);
 
   void add_shape(std::shared_ptr<Shape> shape);
 
