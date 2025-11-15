@@ -23,38 +23,24 @@ int main() {
   Scene scene = load_scene_from_file("../ASCII/scene_exported_from_blender.json");
   std::cout << std::endl;
 
-  for (const auto& obj : scene_objects) {
-    obj->print();
+  // print camera
+  scene.camera.print();
+
+  // print point lights
+  for (const auto& point_light : scene.point_lights) {
+    point_light->print();
   }
 
-  // get reference to camera object
-  std::shared_ptr<Camera> camera_ptr = nullptr;
-  for (const std::shared_ptr<SceneObject>& obj : scene_objects) {
-    std::shared_ptr<Camera> cam = std::dynamic_pointer_cast<Camera>(obj);
-    if (cam) {
-      camera_ptr = cam;
-      break;
-    }
-  }
-  if (!camera_ptr) {
-    std::cerr << "❌ Error: No camera found in scene. Cannot render.\n";
-    return 1;
-  }
-
-  // create scene object
-  std::shared_ptr<Scene> scene = std::make_shared<Scene>();
-  // add all shapes to world
-  for (const auto& obj : scene_objects) {
-    if (auto shape = std::dynamic_pointer_cast<Shape>(obj)) {
-      scene->add_shape_object(shape);
-    }
+  // print shapes
+  for (const auto& shape : scene.shapes) {
+    shape->print();
   }
 
   // create an image object
   std::shared_ptr<Image> image = std::make_shared<Image>(1920, 1080, Colour(0.0, 0.0, 0.0));
 
   // create renderer object
-  std::shared_ptr<Renderer> renderer = std::make_shared<Renderer>(camera_ptr, scene, image);
+  std::shared_ptr<Renderer> renderer = std::make_shared<Renderer>(scene.camera, scene, image);
 
   // call render method of renderer object
 
@@ -62,12 +48,12 @@ int main() {
   // renderer->render_brute();
 
   // render accelerated
-  scene->build();
+  scene.build();
   renderer->render_accelerated();
 
   std::cout << "=== Writing objects to json file ===\n";
   std::string output_file = "scene_export_from_cpp.json";
-  if (export_scene_to_file(output_file, scene_objects)) {
+  if (export_scene_to_file(output_file, scene)) {
     std::cout << "Scene successfully exported to " << output_file << "\n";
   } else {
     std::cerr << "Failed to export scene.\n";
