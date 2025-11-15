@@ -85,16 +85,17 @@ void Renderer::render_accelerated() const {
 
       // make a ray from the camera through this pixel
       Ray the_ray = scene.camera.pixel_to_ray(px, py);
-      Hit hit("hit", the_ray, nullptr);
-      bool found = scene.intersect(the_ray, hit);
-      Colour pixel_colour(0, 0, 0);
-      if (found && hit.the_shape != nullptr) {
-        // hit object holds surface normal and pointer to shape
-        // so it has all info to colour pixel
-        // int idx = hit.the_shape->id;
-        // pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
-        pixel_colour = hit.material->shade(hit, scene);
-      }
+      // Hit hit("hit", the_ray, nullptr);
+      // bool found = scene.intersect(the_ray, hit);
+      // Colour pixel_colour(0, 0, 0);
+      // if (found && hit.the_shape != nullptr) {
+      //   // hit object holds surface normal and pointer to shape
+      //   // so it has all info to colour pixel
+      //   // int idx = hit.the_shape->id;
+      //   // pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
+      //   pixel_colour = hit.material->shade(hit, scene);
+      // }
+      Colour pixel_colour = trace_ray(the_ray);
 
       // write pixel
       image.set_pixel(x, y, pixel_colour);
@@ -110,7 +111,7 @@ void Renderer::render_accelerated() const {
   image.save("../Textures/rendered_image.ppm", false);
 }
 
-Colour Renderer::trace_ray(const Ray& ray, int depth = 0) const {
+Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   const int MAX_DEPTH = 4;
   if (depth > MAX_DEPTH) {
     return scene.background_colour;
@@ -139,7 +140,7 @@ Colour Renderer::trace_ray(const Ray& ray, int depth = 0) const {
 
     Ray reflected_ray("reflected_ray", ray_origin_offset, reflected_ray_direction);
 
-    reflected_colour = trace_ray(reflected_ray, depth + 1 * hit.material->specular);
+    reflected_colour = trace_ray(reflected_ray, depth + 1) * hit.material->specular;
   }
   return local_colour + reflected_colour;
 };
