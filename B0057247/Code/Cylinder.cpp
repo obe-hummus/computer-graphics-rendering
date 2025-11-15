@@ -110,6 +110,7 @@ bool Cylinder::intersect(Hit& hit) const {
   auto diff = MathUtils::subtract(intersection_point_world, hit.the_ray.origin);
   hit.distance_along_ray = MathUtils::length(diff);
   hit.the_shape = this;
+  hit.material = this->material;
 
   return true;
 }
