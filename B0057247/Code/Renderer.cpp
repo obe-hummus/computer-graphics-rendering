@@ -127,8 +127,8 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   Colour local_colour = hit.material->shade(hit, scene);
 
   // prepare geometry and fresnel term
-  std::vector<double> surface_normal = hit.surface_normal;
-  std::vector<double> incident_direction = ray.direction;
+  std::vector<double> surface_normal = MathUtils::normalize(hit.surface_normal);
+  std::vector<double> incident_direction = MathUtils::normalize(ray.direction);
   std::vector<double> view_direction =
       MathUtils::scale(incident_direction, -1.0);  // back toward camera
 
@@ -157,7 +157,49 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
 
     reflected_colour = reflected_sample * reflection_weight;
   }
-  return local_colour + reflected_colour;
+
+  // refraction
+  Colour refracted_colour(0, 0, 0);
+
+  double transparency = 1.0 - hit.material->alpha;  // alpha 1.0 = opaque
+  if (transparency > 0.0) {
+    double n1 = 1.0;  // air
+    double n2 = hit.material->ior;
+    double eta = 0.0;
+
+    double cosi = MathUtils::dot(incident_direction, surface_normal);
+    std::vector<double> refract_normal = surface_normal;
+
+    if (cosi < 0.0) {
+      // light is entering material
+      cosi = -cosi;
+      eta = n1 / n2;
+    } else {
+      // light is exiting material
+      refract_normal = MathUtils::scale(surface_normal, -1.0);
+      eta = n2 / n1;
+    }
+
+    std::vector<double> refracted_dir;
+    bool ok = MathUtils::refract(incident_direction, refract_normal, eta, refracted_dir);
+
+    if (ok) {
+      refracted_dir = MathUtils::normalize(refracted_dir);
+
+      std::vector<double> refract_origin =
+          MathUtils::add(hit.intersection_point, MathUtils::scale(refracted_dir, 1e-4));
+
+      Ray refracted_ray("refracted_ray", refract_origin, refracted_dir);
+
+      // refracted_colour = trace_ray(refracted_ray, depth + 1);
+      double refraction_weight = (1.0 - fresnel_F) * transparency;
+      refracted_colour = trace_ray(refracted_ray, depth + 1) * refraction_weight;
+    }
+  }
+  double diffuse_weight = hit.material->alpha * (1.0 - hit.material->specular);
+  Colour result = local_colour * diffuse_weight;
+  result = result + reflected_colour + refracted_colour;
+  return result;
 };
 
 void Renderer::print() const {
