@@ -132,7 +132,7 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   std::vector<double> view_direction =
       MathUtils::scale(incident_direction, -1.0);  // back toward camera
 
-  double cos_theta = std::max(0.0, MathUtils::dot(view_direction, surface_normal));
+  double cos_theta = std::max(0.0, MathUtils::dot(incident_direction, surface_normal));
 
   // use material IOR to get a physically-plausible reflectance curve
   double fresnel_F = MathUtils::fresnel_schlick(cos_theta, hit.material->ior);
@@ -141,15 +141,17 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   Colour reflected_colour(0, 0, 0);
 
   if (hit.material->specular > 0.0) {
-    // compute reflected ray
-    std::vector<double> reflected_ray_direction =
-        MathUtils::normalize(MathUtils::reflect(incident_direction, surface_normal));
+    std::vector<double> surface_normal = MathUtils::normalize(hit.surface_normal);
 
-    // offset ray origin to avoid acne
-    std::vector<double> ray_origin_offset =
-        MathUtils::add(hit.intersection_point, MathUtils::scale(reflected_ray_direction, 1e-4));
+    std::vector<double> incident_dir = MathUtils::normalize(ray.direction);
 
-    Ray reflected_ray("reflected_ray", ray_origin_offset, reflected_ray_direction);
+    std::vector<double> reflected_dir =
+        MathUtils::normalize(MathUtils::reflect(incident_dir, surface_normal));
+
+    std::vector<double> reflected_origin =
+        MathUtils::add(hit.intersection_point, MathUtils::scale(reflected_dir, 1e-4));
+
+    Ray reflected_ray("refl", reflected_origin, reflected_dir);
 
     Colour reflected_sample = trace_ray(reflected_ray, depth + 1);
 

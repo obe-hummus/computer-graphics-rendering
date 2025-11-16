@@ -56,7 +56,7 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     std::vector<double> specular = MathUtils::scale(specular_color, ks() * specular_factor);
 
     // light contribution
-    double scaled_radiant_intensity = point_light->radiant_intensity * 10.00;
+    double scaled_radiant_intensity = point_light->radiant_intensity * 15.00;
     std::vector<double> light_contribution =
         MathUtils::scale(MathUtils::add(diffuse, specular), scaled_radiant_intensity);
     outgoing_radiance = MathUtils::add(outgoing_radiance, light_contribution);
