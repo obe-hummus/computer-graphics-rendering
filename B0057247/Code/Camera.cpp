@@ -38,8 +38,12 @@ Ray Camera::pixel_to_ray(float px, float py) const {
   double u = (px + 0.5) / resolution_x;
   double v = (py + 0.5) / resolution_y;
 
+  double aspect = (double)resolution_x / resolution_y;
+
+  double fov_x_correct = 2.0 * std::atan(std::tan(fov_y_rad * 0.5) * aspect);
+
   // Camera-space ray direction using Blender's exported FOV
-  double x_cam = (2.0 * u - 1.0 + shift_x) * std::tan(fov_x_rad * 0.5);
+  double x_cam = (2.0 * u - 1.0 + shift_x) * std::tan(fov_x_correct * 0.5);
   double y_cam = (1.0 - 2.0 * v + shift_y) * std::tan(fov_y_rad * 0.5);
   // double z_cam = -1.0;  // Blender forward
   double z_cam = 1.0;
