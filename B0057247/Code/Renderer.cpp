@@ -198,9 +198,16 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
       refracted_colour = trace_ray(refracted_ray, depth + 1) * refraction_weight;
     }
   }
-  double diffuse_weight = hit.material->alpha * (1.0 - hit.material->specular);
-  Colour result = local_colour * diffuse_weight;
-  result = result + reflected_colour + refracted_colour;
+
+  // Local shading always contributes, but disappears if fully transparent
+  Colour result = local_colour * (1.0 - transparency);
+
+  // Add recursive reflection (already Fresnel-weighted)
+  result += reflected_colour;
+
+  // Add recursive refraction (already (1-Fresnel)*transparency weighted)
+  result += refracted_colour;
+
   return result;
 };
 

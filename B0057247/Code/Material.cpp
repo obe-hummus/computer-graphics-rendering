@@ -21,7 +21,7 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
       alpha(alpha_),
       texture(texture_),
       model(model_) {
-  shininess = 200.0 * (1.0 - roughness);
+  shininess = (2.0 * (roughness * roughness)) - 2.0;
 }
 
 Colour Material::shade(const Hit& hit, const Scene& scene) {
