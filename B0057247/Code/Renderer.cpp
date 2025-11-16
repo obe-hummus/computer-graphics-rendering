@@ -119,12 +119,23 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
 
   Hit hit("trace", ray, nullptr);
 
-  if (!scene.intersect(ray, hit) || hit.the_shape == nullptr) {
+  if (!scene.intersect(ray, hit) || hit.the_shape == nullptr || hit.material == nullptr) {
     return scene.background_colour;
   }
 
   // local shading (Blinn-Phong)
   Colour local_colour = hit.material->shade(hit, scene);
+
+  // prepare geometry and fresnel term
+  std::vector<double> surface_normal = hit.surface_normal;
+  std::vector<double> incident_direction = ray.direction;
+  std::vector<double> view_direction =
+      MathUtils::scale(incident_direction, -1.0);  // back toward camera
+
+  double cos_theta = std::max(0.0, MathUtils::dot(view_direction, surface_normal));
+
+  // use material IOR to get a physically-plausible reflectance curve
+  double fresnel_F = MathUtils::fresnel_schlick(cos_theta, hit.material->ior);
 
   // reflection
   Colour reflected_colour(0, 0, 0);
@@ -132,7 +143,7 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   if (hit.material->specular > 0.0) {
     // compute reflected ray
     std::vector<double> reflected_ray_direction =
-        MathUtils::normalize(MathUtils::reflect(ray.direction, hit.surface_normal));
+        MathUtils::normalize(MathUtils::reflect(incident_direction, surface_normal));
 
     // offset ray origin to avoid acne
     std::vector<double> ray_origin_offset =
@@ -140,7 +151,11 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
 
     Ray reflected_ray("reflected_ray", ray_origin_offset, reflected_ray_direction);
 
-    reflected_colour = trace_ray(reflected_ray, depth + 1) * hit.material->specular;
+    Colour reflected_sample = trace_ray(reflected_ray, depth + 1);
+
+    double reflection_weight = fresnel_F * hit.material->specular;
+
+    reflected_colour = reflected_sample * reflection_weight;
   }
   return local_colour + reflected_colour;
 };
