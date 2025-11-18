@@ -2,6 +2,7 @@
 #define MATH_UTILS_HPP
 
 #include <cmath>
+#include <random>
 #include <vector>
 
 namespace MathUtils {
@@ -68,6 +69,13 @@ inline double fresnel_schlick(double cos_theta, double ior) {
 
   // Schlick approximation: F = F0 + (1 - F0)*(1 - cosθ)^5
   return r0 + (1.0 - r0) * std::pow(1.0 - std::abs(cos_theta), 5.0);
+}
+
+inline double gen_random_real_in_0_to_1() {
+  // generates random real in [0,1)
+  static std::uniform_real_distribution<double> dist(0.0, 1.0);
+  static std::mt19937 gen(std::random_device{}());
+  return dist(gen);
 }
 
 }  // namespace MathUtils
