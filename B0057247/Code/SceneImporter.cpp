@@ -137,7 +137,7 @@ Scene load_scene_from_file(const std::string& filename) {
   double mat_metallic = 0.0;
   double mat_ior = 1.45;
   double mat_alpha = 1.0;
-  std::string mat_texture = "";
+  std::string mat_texture_filename = "";
   std::string mat_model = "";
 
   // ✅ new camera fields
@@ -206,8 +206,8 @@ Scene load_scene_from_file(const std::string& filename) {
         mat_ior = parse_double(line, file);
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
-      } else if (line.find("\"mat_texture\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+      } else if (line.find("\"mat_texture_filename\"") != std::string::npos) {
+        mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
       }
@@ -240,7 +240,7 @@ Scene load_scene_from_file(const std::string& filename) {
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
       }
@@ -273,7 +273,7 @@ Scene load_scene_from_file(const std::string& filename) {
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
       }
@@ -306,7 +306,7 @@ Scene load_scene_from_file(const std::string& filename) {
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
       } else if (line.find("\"mat_texture\"") != std::string::npos) {
-        mat_texture = parse_string(line, file);
+        mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
       }
@@ -401,7 +401,7 @@ Scene load_scene_from_file(const std::string& filename) {
           mat->metallic = mat_metallic;
           mat->ior = mat_ior;
           mat->alpha = mat_alpha;
-          mat->texture_filename = mat_texture;
+          mat->texture_filename = mat_texture_filename;
           mat->model = mat_model;
           // add material to scene
           scene.add_material(mat);
@@ -455,7 +455,7 @@ Scene load_scene_from_file(const std::string& filename) {
         mat_metallic = 0.0;
         mat_ior = 1.45;
         mat_alpha = 1.0;
-        mat_texture = "";
+        mat_texture_filename = "";
         mat_model = "";
       }
     }

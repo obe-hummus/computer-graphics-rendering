@@ -9,7 +9,7 @@ Material::Material() = default;
 Material::Material(const std::string& name_, const std::vector<double>& base_color_,
                    const std::vector<double>& specular_color_, double specular_,
                    double specular_mix_, double roughness_, double metallic_, double ior_,
-                   double alpha_, const std::string& texture_, const std::string& model_)
+                   double alpha_, const std::string& texture_filename_, const std::string& model_)
     : name(name_),
       base_color(base_color_),
       specular_color(specular_color_),
@@ -19,7 +19,7 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
       metallic(metallic_),
       ior(ior_),
       alpha(alpha_),
-      texture_filename(texture_),
+      texture_filename(texture_filename_),
       model(model_) {
   // shininess = std::max(1.0, 2.0 / (roughness * roughness) - 2.0);
   shininess = 1.0 / (roughness * roughness + 1e-4);
