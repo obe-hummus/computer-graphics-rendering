@@ -85,16 +85,7 @@ void Renderer::render_accelerated() const {
 
       // make a ray from the camera through this pixel
       Ray the_ray = scene.camera.pixel_to_ray(px, py);
-      // Hit hit("hit", the_ray, nullptr);
-      // bool found = scene.intersect(the_ray, hit);
-      // Colour pixel_colour(0, 0, 0);
-      // if (found && hit.the_shape != nullptr) {
-      //   // hit object holds surface normal and pointer to shape
-      //   // so it has all info to colour pixel
-      //   // int idx = hit.the_shape->id;
-      //   // pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
-      //   pixel_colour = hit.material->shade(hit, scene);
-      // }
+      // trace the ray to compute pixel colour
       Colour pixel_colour = trace_ray(the_ray);
 
       // write pixel
