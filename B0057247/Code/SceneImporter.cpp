@@ -403,6 +403,13 @@ Scene load_scene_from_file(const std::string& filename) {
           mat->alpha = mat_alpha;
           mat->texture_filename = mat_texture_filename;
           mat->model = mat_model;
+
+          // load texture if filename provided
+          if (!mat->texture_filename.empty()) {
+            std::string full_path = "../Textures/" + mat->texture_filename;
+            mat->albedo_texture = std::make_shared<Texture>(full_path);
+          }
+
           // add material to scene
           scene.add_material(mat);
 

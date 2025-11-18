@@ -22,7 +22,7 @@ class Material {
   double ior = 1.45;
   double alpha = 1.0;
   std::string texture_filename = "";
-  Texture* albedo_texture = nullptr;
+  std::shared_ptr<Texture> albedo_texture = nullptr;
   std::string model = "";
 
   // derived properties for Blinn-Phong
