@@ -5,6 +5,7 @@
 #include "Colour.hpp"
 #include "Hit.hpp"
 #include "Scene.hpp"
+#include "Texture.hpp"
 
 class Scene;
 
@@ -20,7 +21,8 @@ class Material {
   double metallic = 0.0;
   double ior = 1.45;
   double alpha = 1.0;
-  std::string texture = "";
+  std::string texture_filename = "";
+  Texture* albedo_texture = nullptr;
   std::string model = "";
 
   // derived properties for Blinn-Phong
@@ -32,7 +34,7 @@ class Material {
   Material(const std::string& name_, const std::vector<double>& base_color_,
            const std::vector<double>& specular_color_, double specular_, double specular_mix_,
            double roughness_, double metallic_, double ior_, double alpha_,
-           const std::string& texture_, const std::string& model_);
+           const std::string& texture_filename_, const std::string& model_);
 
   Colour shade(const Hit& hit, const Scene& scene);
 

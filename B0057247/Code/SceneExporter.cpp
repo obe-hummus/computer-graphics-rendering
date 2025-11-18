@@ -135,7 +135,7 @@ bool export_scene_to_file(const std::string& filename, const Scene& scene) {
     write_kv(out, "mat_metallic", m->metallic);
     write_kv(out, "mat_ior", m->ior);
     write_kv(out, "mat_alpha", m->alpha);
-    write_kv(out, "mat_texture", m->texture);
+    write_kv(out, "mat_texture", m->texture_filename);
     write_kv(out, "mat_model", m->model, false);
 
     out << "}";

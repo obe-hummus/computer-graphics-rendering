@@ -19,7 +19,7 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
       metallic(metallic_),
       ior(ior_),
       alpha(alpha_),
-      texture(texture_),
+      texture_filename(texture_),
       model(model_) {
   // shininess = std::max(1.0, 2.0 / (roughness * roughness) - 2.0);
   shininess = 1.0 / (roughness * roughness + 1e-4);
@@ -83,7 +83,7 @@ void Material::print() const {
             << specular_color[2] << ")"
             << ", specular=" << specular << ", specular_mix=" << specular_mix
             << ", roughness=" << roughness << ", metallic=" << metallic << ", ior=" << ior
-            << ", alpha=" << alpha << ", texture=\"" << texture << "\"" << ", model=\"" << model
-            << "\"";
+            << ", alpha=" << alpha << ", texture=\"" << texture_filename << "\"" << ", model=\""
+            << model << "\"";
   std::cout << std::endl;
 }

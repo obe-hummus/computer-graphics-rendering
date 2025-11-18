@@ -401,7 +401,7 @@ Scene load_scene_from_file(const std::string& filename) {
           mat->metallic = mat_metallic;
           mat->ior = mat_ior;
           mat->alpha = mat_alpha;
-          mat->texture = mat_texture;
+          mat->texture_filename = mat_texture;
           mat->model = mat_model;
           // add material to scene
           scene.add_material(mat);
