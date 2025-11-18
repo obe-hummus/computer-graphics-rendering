@@ -21,7 +21,9 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
       alpha(alpha_),
       texture(texture_),
       model(model_) {
-  shininess = std::max(1.0, 2.0 / (roughness * roughness) - 2.0);
+  // shininess = std::max(1.0, 2.0 / (roughness * roughness) - 2.0);
+  shininess = 1.0 / (roughness * roughness + 1e-4);
+  shininess = std::clamp(shininess, 1.0, 200.0);
 }
 
 Colour Material::shade(const Hit& hit, const Scene& scene) {
@@ -56,7 +58,7 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     std::vector<double> specular = MathUtils::scale(specular_color, ks() * specular_factor);
 
     // attenuation
-    double attenuation = 1.0 / (light_distance * light_distance);
+    double attenuation = 1.0 / (1.0 + light_distance * light_distance);
 
     // light contribution
     double scaled_radiant_intensity = point_light->radiant_intensity * attenuation;
@@ -64,8 +66,11 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
         MathUtils::scale(MathUtils::add(diffuse, specular), scaled_radiant_intensity);
     outgoing_radiance = MathUtils::add(outgoing_radiance, light_contribution);
   }
+  // add ambient term to soften shadows
+  Colour ambient = Colour(0.05, 0.05, 0.05) * kd();
   // return colour
   Colour result = Colour(outgoing_radiance[0], outgoing_radiance[1], outgoing_radiance[2]);
+  result += ambient;
   return clamp01(result);
 }
 

@@ -399,13 +399,13 @@
   "type": POINT_LIGHT,
   "name": "Point",
   "location": [0.23333, 0.717368, 1.95918],
-  "radiant_intensity": 1.000000
+  "radiant_intensity": 2.000000
 },
 {
   "type": POINT_LIGHT,
   "name": "Point.001",
   "location": [0.499728, 0.244071, 1.6745],
-  "radiant_intensity": 1.000000
+  "radiant_intensity": 2.000000
 },
 {
   "type": CAMERA,
