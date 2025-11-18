@@ -15,6 +15,7 @@ void Renderer::render_brute() const {
   const int camera_width = scene.camera.resolution_x;
   const int camera_height = scene.camera.resolution_y;
 
+  // iterate over camera's pixels
   for (int y = 0; y < camera_height; y++) {
     for (int x = 0; x < camera_width; x++) {
       // pixel center sampling
@@ -71,16 +72,30 @@ void Renderer::render_accelerated() const {
   const int camera_width = scene.camera.resolution_x;
   const int camera_height = scene.camera.resolution_y;
 
+  const int spp = 4;  // samples per pixel
+
   for (int y = 0; y < camera_height; y++) {
     for (int x = 0; x < camera_width; x++) {
       // pixel center sampling
       const float px = static_cast<float>(x) + 0.5f;
       const float py = static_cast<float>(y) + 0.5f;
 
-      // make a ray from the camera through this pixel
-      Ray the_ray = scene.camera.pixel_to_ray(px, py);
-      // trace the ray to compute pixel colour
-      Colour pixel_colour = trace_ray(the_ray);
+      // do anti-aliasing
+      Colour accumulated(0, 0, 0);
+
+      // take samples of the pixel
+      for (int s = 0; s < spp; s++) {
+        const float px = static_cast<float>(x) + MathUtils::gen_random_real_in_0_to_1();
+        const float py = static_cast<float>(y) + MathUtils::gen_random_real_in_0_to_1();
+
+        // make a ray from the camera through this pixel
+        Ray the_ray = scene.camera.pixel_to_ray(px, py);
+        // trace the ray to compute pixel colour
+        accumulated += trace_ray(the_ray);
+      }
+
+      // compute average of pixel colour
+      Colour pixel_colour = accumulated / float(spp);
 
       // write pixel
       image.set_pixel(x, y, pixel_colour);

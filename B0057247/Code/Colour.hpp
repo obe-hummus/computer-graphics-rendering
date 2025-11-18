@@ -21,4 +21,6 @@ struct Colour {
     b += other.b;
     return *this;
   }
+
+  inline Colour operator/(double s) { return Colour(r / s, g / s, b / s); }
 };
