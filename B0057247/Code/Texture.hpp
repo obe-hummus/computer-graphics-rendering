@@ -32,4 +32,14 @@ class Texture {
     // convert 0-255 byte colour to 0-1 floating colour
     return Colour{p.r / 255.0, p.g / 255.0, p.b / 255.0};
   }
+
+  void print() const {
+    if (!image) {
+      std::cout << "Texture is invalid\n";
+      return;
+    }
+
+    std::cout << "Texture: " << image->width << " x " << image->height
+              << " (max=" << image->max_value << ")\n";
+  }
 };
