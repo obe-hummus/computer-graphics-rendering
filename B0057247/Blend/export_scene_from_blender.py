@@ -66,7 +66,7 @@ def sphere_data(obj):
         "mat_metallic": mat_info["mat_metallic"],
         "mat_ior": mat_info["mat_ior"],
         "mat_alpha": mat_info["mat_alpha"],
-        "mat_texture": mat_info["mat_texture"],
+        "mat_texture_filename": mat_info["mat_texture_filename"],
         "mat_model": mat_info["mat_model"]
     }
 
@@ -92,7 +92,7 @@ def cube_data(obj):
         "mat_metallic": mat_info["mat_metallic"],
         "mat_ior": mat_info["mat_ior"],
         "mat_alpha": mat_info["mat_alpha"],
-        "mat_texture": mat_info["mat_texture"],
+        "mat_texture_filename": mat_info["mat_texture_filename"],
         "mat_model": mat_info["mat_model"]
     }
 
@@ -118,7 +118,7 @@ def cylinder_data(obj):
         "mat_metallic": mat_info["mat_metallic"],
         "mat_ior": mat_info["mat_ior"],
         "mat_alpha": mat_info["mat_alpha"],
-        "mat_texture": mat_info["mat_texture"],
+        "mat_texture_filename": mat_info["mat_texture_filename"],
         "mat_model": mat_info["mat_model"]
     }
 
@@ -144,7 +144,7 @@ def plane_data(obj):
         "mat_metallic": mat_info["mat_metallic"],
         "mat_ior": mat_info["mat_ior"],
         "mat_alpha": mat_info["mat_alpha"],
-        "mat_texture": mat_info["mat_texture"],
+        "mat_texture_filename": mat_info["mat_texture_filename"],
         "mat_model": mat_info["mat_model"]
     }
 
@@ -161,7 +161,7 @@ def material_data(mat):
         "mat_metallic": 0.0,
         "mat_ior": 1.45,
         "mat_alpha": 1.0,
-        "mat_texture": "",
+        "mat_texture_filename": "",
         "mat_model": ""
     }
 
@@ -224,7 +224,7 @@ def material_data(mat):
             try:
                 img.save_render(dst_path)
                 print(f"🖼️ Exported texture as PPM: {dst_path}")
-                mat_info["mat_texture"] = os.path.basename(dst_path)
+                mat_info["mat_texture_filename"] = os.path.basename(dst_path)
             except Exception as e:
                 print(f"⚠️ Could not export {src_path} as PPM: {e}")
 
