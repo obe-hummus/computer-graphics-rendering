@@ -12,12 +12,12 @@ class Image {
   int width = 0;
   int height = 0;
   int max_value = 255;
-  std::vector<Colour> pixels;
+  std::vector<Colour8> pixels;
 
   // constructors
   Image() = default;
   explicit Image(const std::string& filename);
-  Image(int width, int height, Colour fill = {0, 0, 0});
+  Image(int width, int height, Colour8 fill = {0, 0, 0});
 
   // load image
   bool load(const std::string& filename);
@@ -26,8 +26,8 @@ class Image {
   bool save(const std::string& filename, bool binary) const;
 
   // accessor methods for pixels
-  Colour get_pixel(int x, int y) const;
-  void set_pixel(int x, int y, const Colour& p);
+  Colour8 get_pixel(int x, int y) const;
+  void set_pixel(int x, int y, const Colour8& p);
 
  private:
   bool read_ascii_ppm(std::ifstream& file);

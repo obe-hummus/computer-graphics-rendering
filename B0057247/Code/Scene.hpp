@@ -17,7 +17,7 @@ class Scene {
   std::vector<std::shared_ptr<Shape>> shapes;
   std::vector<std::shared_ptr<Material>> materials;
   std::unique_ptr<BVHNode> bvhRoot;
-  Colour background_colour = Colour(30, 30, 30);
+  Colour background_colour = Colour(0.1, 0.1, 0.1);
 
   Scene() = default;
 

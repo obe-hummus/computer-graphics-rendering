@@ -46,14 +46,18 @@ void Renderer::render_brute() const {
       }
 
       // colour shapes with primary colours
-      Colour pixel_colour(0, 0, 0);
+      Colour pixel_colour(0.0, 0.0, 0.0);
       if (closest_hit_to_camera.the_shape != nullptr) {
         int idx = closest_hit_shape_index + 1;
-        pixel_colour = Colour((idx * 97) % 255, (idx * 151) % 255, (idx * 53) % 255);
+        pixel_colour = Colour(((idx * 97) % 255) / 255.0, ((idx * 151) % 255) / 255.0,
+                              ((idx * 53) % 255) / 255.0);
       };
 
+      // cast to Colour8
+      Colour8 pixel_colour8 = pixel_colour.to_8bit();
+
       // write pixel
-      image.set_pixel(x, y, pixel_colour);
+      image.set_pixel(x, y, pixel_colour8);
     }
   }
 
@@ -81,7 +85,7 @@ void Renderer::render_accelerated() const {
       // const float py = static_cast<float>(y) + 0.5f;
 
       // do anti-aliasing
-      Colour accumulated(0, 0, 0);
+      Colour accumulated(0.0, 0.0, 0.0);
 
       // take samples of the pixel
       for (int s = 0; s < spp; s++) {
@@ -97,8 +101,11 @@ void Renderer::render_accelerated() const {
       // compute average of pixel colour
       Colour pixel_colour = accumulated / float(spp);
 
+      // cast to Colour8
+      Colour8 pixel_colour8 = pixel_colour.to_8bit();
+
       // write pixel
-      image.set_pixel(x, y, pixel_colour);
+      image.set_pixel(x, y, pixel_colour8);
     }
   }
 
@@ -138,7 +145,7 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   double fresnel_F = MathUtils::fresnel_schlick(cos_theta, hit.material->ior);
 
   // reflection
-  Colour reflected_colour(0, 0, 0);
+  Colour reflected_colour(0.0, 0.0, 0.0);
 
   if (hit.material->specular > 0.0) {
     std::vector<double> surface_normal = MathUtils::normalize(hit.surface_normal);
@@ -161,7 +168,7 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   }
 
   // refraction
-  Colour refracted_colour(0, 0, 0);
+  Colour refracted_colour(0.0, 0.0, 0.0);
 
   double transparency = 1.0 - hit.material->alpha;  // alpha 1.0 = opaque
   if (transparency > 0.0) {
@@ -208,7 +215,7 @@ Colour Renderer::trace_ray(const Ray& ray, int depth) const {
   // Add recursive refraction (already (1-Fresnel)*transparency weighted)
   result += refracted_colour;
 
-  return result;
+  return clamp01(result);
 };
 
 void Renderer::print() const {

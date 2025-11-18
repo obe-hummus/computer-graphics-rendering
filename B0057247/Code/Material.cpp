@@ -21,19 +21,22 @@ Material::Material(const std::string& name_, const std::vector<double>& base_col
       alpha(alpha_),
       texture(texture_),
       model(model_) {
-  shininess = (2.0 * (roughness * roughness)) - 2.0;
+  shininess = std::max(1.0, 2.0 / (roughness * roughness) - 2.0);
 }
 
 Colour Material::shade(const Hit& hit, const Scene& scene) {
   std::vector<double> outgoing_radiance = {0.0, 0.0, 0.0};
-  std::vector<double> view_direction = MathUtils::scale(hit.the_ray.direction, -1.0);
+  std::vector<double> view_direction =
+      MathUtils::normalize(MathUtils::scale(hit.the_ray.direction, -1.0));
+  std::vector<double> hit_surface_normal_noralised = MathUtils::normalize(hit.surface_normal);
 
   // iterate over lights in scene
   for (const auto& point_light : scene.point_lights) {
     // direction and distance from surface to light
-    std::vector<double> light_direction =
-        MathUtils::normalize(MathUtils::subtract(point_light->location, hit.intersection_point));
-    double light_distance = MathUtils::length(light_direction);
+    std::vector<double> light_direction_raw =
+        MathUtils::subtract(point_light->location, hit.intersection_point);
+    double light_distance = MathUtils::length(light_direction_raw);
+    std::vector<double> light_direction = MathUtils::normalize(light_direction_raw);
 
     // shadow test
     if (scene.is_in_shadow(hit.intersection_point, light_direction, light_distance))
@@ -41,28 +44,29 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
 
     // diffuse term
     double normal_dot_light_direction =
-        std::max(0.0, MathUtils::dot(hit.surface_normal, light_direction));
-
+        std::max(0.0, MathUtils::dot(hit_surface_normal_noralised, light_direction));
     std::vector<double> diffuse = MathUtils::scale(base_color, kd() * normal_dot_light_direction);
 
-    // Blinn-Phong specular term
-    std::vector<double> half_vector =
+    // specular
+    std::vector<double> half_vector_normalised =
         MathUtils::normalize(MathUtils::add(light_direction, view_direction));
-
-    double normal_dot_half_vector = std::max(0.0, MathUtils::dot(hit.surface_normal, half_vector));
-
+    double normal_dot_half_vector =
+        std::max(0.0, MathUtils::dot(hit_surface_normal_noralised, half_vector_normalised));
     double specular_factor = std::pow(normal_dot_half_vector, shininess);
-
     std::vector<double> specular = MathUtils::scale(specular_color, ks() * specular_factor);
 
+    // attenuation
+    double attenuation = 1.0 / (light_distance * light_distance);
+
     // light contribution
-    double scaled_radiant_intensity = point_light->radiant_intensity * 15.00;
+    double scaled_radiant_intensity = point_light->radiant_intensity * attenuation;
     std::vector<double> light_contribution =
         MathUtils::scale(MathUtils::add(diffuse, specular), scaled_radiant_intensity);
     outgoing_radiance = MathUtils::add(outgoing_radiance, light_contribution);
   }
   // return colour
-  return Colour(outgoing_radiance[0], outgoing_radiance[1], outgoing_radiance[2]);
+  Colour result = Colour(outgoing_radiance[0], outgoing_radiance[1], outgoing_radiance[2]);
+  return clamp01(result);
 }
 
 void Material::print() const {

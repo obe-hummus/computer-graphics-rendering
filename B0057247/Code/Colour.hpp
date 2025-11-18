@@ -2,6 +2,11 @@
 
 #include <cstdint>
 
+struct Colour8 {
+  uint8_t r, g, b;
+  Colour8(uint8_t r_ = 0, uint8_t g_ = 0, uint8_t b_ = 0) : r(r_), g(g_), b(b_) {}
+};
+
 struct Colour {
   double r, g, b;
 
@@ -20,17 +25,16 @@ struct Colour {
 
   inline Colour operator*(double s) const { return {r * s, g * s, b * s}; }
 
-  inline Colour operator/(double s) { return Colour(r / s, g / s, b / s); }
+  inline Colour operator/(double s) const { return Colour(r / s, g / s, b / s); }
 
   inline Colour8 to_8bit() {
-    auto convert = [](double x) {
+    auto convert_float_to_uint8 = [](double x) {
       return static_cast<uint8_t>(std::clamp(int(x * 255.0), 0, 255));
     };
-    return Colour8(convert(r), convert(g), convert(b));
+    return Colour8(convert_float_to_uint8(r), convert_float_to_uint8(g), convert_float_to_uint8(b));
   }
 };
 
-struct Colour8 {
-  uint8_t r, g, b;
-  Colour8(uint8_t r_ = 0, uint8_t g_ = 0, uint8_t b_ = 0) : r(r_), g(g_), b(b_) {}
-};
+inline Colour clamp01(const Colour& c) {
+  return {std::clamp(c.r, 0.0, 1.0), std::clamp(c.g, 0.0, 1.0), std::clamp(c.b, 0.0, 1.0)};
+}

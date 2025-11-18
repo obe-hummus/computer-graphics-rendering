@@ -37,7 +37,7 @@ int main() {
   }
 
   // create an image object
-  Image image(1920, 1080, Colour(0.0, 0.0, 0.0));
+  Image image(1920, 1080, Colour8(0, 0, 0));
 
   // create renderer object
   Renderer renderer(scene, image);
@@ -45,7 +45,7 @@ int main() {
   // call render method of renderer object
 
   // render brute
-  // renderer->render_brute();
+  // renderer.render_brute();
 
   // render accelerated
   scene.build();
