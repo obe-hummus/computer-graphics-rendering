@@ -83,7 +83,11 @@ void Material::print() const {
             << specular_color[2] << ")"
             << ", specular=" << specular << ", specular_mix=" << specular_mix
             << ", roughness=" << roughness << ", metallic=" << metallic << ", ior=" << ior
-            << ", alpha=" << alpha << ", texture=\"" << texture_filename << "\"" << ", model=\""
-            << model << "\"";
+            << ", alpha=" << alpha << ", texture_filename=\"" << texture_filename << "\""
+            << ", model=\"" << model << "\"";
+  if (albedo_texture) {
+    std::cout << "  ";
+    albedo_texture->print();
+  }
   std::cout << std::endl;
 }
