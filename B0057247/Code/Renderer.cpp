@@ -77,8 +77,8 @@ void Renderer::render_accelerated() const {
   for (int y = 0; y < camera_height; y++) {
     for (int x = 0; x < camera_width; x++) {
       // pixel center sampling
-      const float px = static_cast<float>(x) + 0.5f;
-      const float py = static_cast<float>(y) + 0.5f;
+      // const float px = static_cast<float>(x) + 0.5f;
+      // const float py = static_cast<float>(y) + 0.5f;
 
       // do anti-aliasing
       Colour accumulated(0, 0, 0);
