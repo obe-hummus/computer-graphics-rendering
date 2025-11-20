@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <iostream>
 
 struct Colour8 {
   uint8_t r, g, b;
@@ -33,6 +34,10 @@ struct Colour {
     };
     return Colour8(convert_float_to_uint8(r), convert_float_to_uint8(g), convert_float_to_uint8(b));
   }
+
+  std::vector<double> to_vec3() const { return {r, g, b}; }
+
+  void print() const { std::cout << "Colour(" << r << ", " << g << ", " << b << ")\n"; }
 };
 
 inline Colour clamp01(const Colour& c) {

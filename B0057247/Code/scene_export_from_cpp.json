@@ -39,13 +39,13 @@
   "type": POINT_LIGHT,
   "name": "TopLight",
   "location": [0, 0, 2],
-  "radiant_intensity": 160.000000
+  "radiant_intensity": 8.000000
 },
 {
   "type": POINT_LIGHT,
   "name": "CameraLight",
   "location": [2.5, -2.5, 2],
-  "radiant_intensity": 120.000000
+  "radiant_intensity": 6.000000
 },
 {
   "type": CAMERA,

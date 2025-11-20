@@ -6,10 +6,10 @@
 
 Material::Material() = default;
 
-Material::Material(const std::string& name_, const std::vector<double>& base_color_,
-                   const std::vector<double>& specular_color_, double specular_,
-                   double specular_mix_, double roughness_, double metallic_, double ior_,
-                   double alpha_, const std::string& texture_filename_, const std::string& model_)
+Material::Material(const std::string& name_, const Colour& base_color_,
+                   const Colour& specular_color_, double specular_, double specular_mix_,
+                   double roughness_, double metallic_, double ior_, double alpha_,
+                   const std::string& texture_filename_, const std::string& model_)
     : name(name_),
       base_color(base_color_),
       specular_color(specular_color_),
@@ -46,12 +46,16 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
       continue;  // this light does not contribute
 
     // set base color with albedo_texture
-    Colour base;
+    // Colour base;
     if (hit.material->albedo_texture) {
-      base = hit.material->albedo_texture->sample(hit.u, hit.v);
+      base_color = hit.material->albedo_texture->sample(hit.u, hit.v);
+      std::cout << "material has albedo texture, base: ";
+      base_color.print();
     } else {
-      base = Colour(hit.material->base_color[0], hit.material->base_color[1],
-                    hit.material->base_color[2]);
+      base_color = Colour(hit.material->base_color.r, hit.material->base_color.g,
+                          hit.material->base_color.b);
+      std::cout << "material has NO albedo texture, base: ";
+      base_color.print();
     };
 
     // diffuse term
@@ -62,7 +66,7 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     double normal_dot_light_direction =
         std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, light_direction));
     // std::vector<double> diffuse = MathUtils::scale(base, kd() * normal_dot_light_direction);
-    Colour diffuse = base * (kd() * normal_dot_light_direction);
+    Colour diffuse = base_color * (kd() * normal_dot_light_direction);
 
     // specular
     std::vector<double> half_vector_normalised =
@@ -71,9 +75,9 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
         std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, half_vector_normalised));
     double specular_factor = std::pow(normal_dot_half_vector, shininess);
     // std::vector<double> specular = MathUtils::scale(specular_color, ks() * specular_factor);
-    Colour specular_color_as_colour =
-        Colour{specular_color[0], specular_color[1], specular_color[2]};
-    Colour specular = specular_color_as_colour * (ks() * specular_factor);
+    // Colour specular_color_as_colour =
+    //     Colour{specular_color[0], specular_color[1], specular_color[2]};
+    Colour specular = specular_color * (ks() * specular_factor);
 
     // attenuation
     double attenuation = 1.0 / (1.0 + light_distance * light_distance);
@@ -94,10 +98,9 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
 void Material::print() const {
   std::cout << "material: "
             << "name=\"" << name << "\""
-            << ", base_color=(" << base_color[0] << "," << base_color[1] << "," << base_color[2]
-            << ")"
-            << ", specular_color=(" << specular_color[0] << "," << specular_color[1] << ","
-            << specular_color[2] << ")"
+            << ", base_color=(" << base_color.r << "," << base_color.g << "," << base_color.b << ")"
+            << ", specular_color=(" << specular_color.r << "," << specular_color.g << ","
+            << specular_color.b << ")"
             << ", specular=" << specular << ", specular_mix=" << specular_mix
             << ", roughness=" << roughness << ", metallic=" << metallic << ", ior=" << ior
             << ", alpha=" << alpha << ", texture_filename=\"" << texture_filename << "\""

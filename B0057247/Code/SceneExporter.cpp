@@ -127,8 +127,8 @@ bool export_scene_to_file(const std::string& filename, const Scene& scene) {
 
     // --- Material ---
     write_kv(out, "mat_name", m->name);
-    write_array(out, "mat_base_color", m->base_color);
-    write_array(out, "mat_specular_color", m->specular_color);
+    write_array(out, "mat_base_color", m->base_color.to_vec3());
+    write_array(out, "mat_specular_color", m->specular_color.to_vec3());
     write_kv(out, "mat_specular", m->specular);
     write_kv(out, "mat_specular_mix", m->specular_mix);
     write_kv(out, "mat_roughness", m->roughness);

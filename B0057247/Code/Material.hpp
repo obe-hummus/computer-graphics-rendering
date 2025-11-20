@@ -12,8 +12,8 @@ class Scene;
 class Material {
  public:
   std::string name = "";
-  std::vector<double> base_color = {1.0, 1.0, 1.0};
-  std::vector<double> specular_color = {1.0, 1.0, 1.0};
+  Colour base_color = {1.0, 1.0, 1.0};
+  Colour specular_color = {1.0, 1.0, 1.0};
   double specular = 0.5;
   double specular_mix = 0.5;
   double roughness = 0.5;
@@ -31,10 +31,9 @@ class Material {
 
   Material();
 
-  Material(const std::string& name_, const std::vector<double>& base_color_,
-           const std::vector<double>& specular_color_, double specular_, double specular_mix_,
-           double roughness_, double metallic_, double ior_, double alpha_,
-           const std::string& texture_filename_, const std::string& model_);
+  Material(const std::string& name_, const Colour& base_color_, const Colour& specular_color_,
+           double specular_, double specular_mix_, double roughness_, double metallic_, double ior_,
+           double alpha_, const std::string& texture_filename_, const std::string& model_);
 
   Colour shade(const Hit& hit, const Scene& scene);
 

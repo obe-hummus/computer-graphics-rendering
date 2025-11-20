@@ -393,8 +393,9 @@ Scene load_scene_from_file(const std::string& filename) {
           // build material
           auto mat = std::make_shared<Material>();
           mat->name = mat_name;
-          mat->base_color = mat_base_color;
-          mat->specular_color = mat_specular_color;
+          mat->base_color = Colour(mat_base_color[0], mat_base_color[1], mat_base_color[2]);
+          mat->specular_color =
+              Colour(mat_specular_color[0], mat_specular_color[1], mat_specular_color[2]);
           mat->specular = mat_specular;
           mat->specular_mix = mat_specular_mix;
           mat->roughness = mat_roughness;
