@@ -115,7 +115,26 @@ bool Cylinder::intersect(Hit& hit) const {
   return true;
 }
 
-std::pair<double, double> Cylinder::uv(const Hit& hit) const { return {0.0, 0.0}; };
+std::pair<double, double> Cylinder::uv(const Hit& hit) const {
+  auto p_local = transformPoint(transform, hit.intersection_point, true);
+  double x = p_local[0];
+  double y = p_local[1];
+  double z = p_local[2];
+
+  // check caps
+  if (std::abs(y) > 0.999) {
+    // top or bottom cap
+    double u = (x + 1.0) * 0.5;
+    double v = (z + 1.0) * 0.5;
+    return {u, v};
+  }
+
+  // check side
+  double u = 0.5 + atan2(z, x) / (2 * M_PI);
+  double v = (y + 1.0) * 0.5;
+
+  return {u, v};
+};
 
 AABB Cylinder::bounding_box() const {
   AABB box;
