@@ -69,8 +69,8 @@ bool Plane::intersect(Hit& hit) const {
 
 std::pair<double, double> Plane::uv(const Hit& hit) const {
   std::vector<double> point_local = transformPoint(transform, hit.intersection_point, true);
-  double u = point_local[0];
-  double v = point_local[2];
+  double u = point_local[0] * 0.5 + 0.5;
+  double v = point_local[1] * 0.5 + 0.5;
   return {u, v};
 };
 

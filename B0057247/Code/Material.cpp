@@ -59,13 +59,8 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     };
 
     // diffuse term
-    // double normal_dot_light_direction =
-    //     std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, light_direction));
-    // std::vector<double> diffuse = MathUtils::scale(base_color, kd() *
-    // normal_dot_light_direction);
     double normal_dot_light_direction =
         std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, light_direction));
-    // std::vector<double> diffuse = MathUtils::scale(base, kd() * normal_dot_light_direction);
     Colour diffuse = base_color * (kd() * normal_dot_light_direction);
 
     // specular
@@ -74,9 +69,6 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     double normal_dot_half_vector =
         std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, half_vector_normalised));
     double specular_factor = std::pow(normal_dot_half_vector, shininess);
-    // std::vector<double> specular = MathUtils::scale(specular_color, ks() * specular_factor);
-    // Colour specular_color_as_colour =
-    //     Colour{specular_color[0], specular_color[1], specular_color[2]};
     Colour specular = specular_color * (ks() * specular_factor);
 
     // attenuation
@@ -90,7 +82,6 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
   // add ambient term to soften shadows
   Colour ambient = Colour(0.05, 0.05, 0.05) * kd();
   // return colour
-  // Colour result = Colour(outgoing_radiance[0], outgoing_radiance[1], outgoing_radiance[2]);
   outgoing_radiance += ambient;
   return clamp01(outgoing_radiance);
 }
