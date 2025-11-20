@@ -48,6 +48,9 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     // set base color with albedo_texture
     Colour base_colour;
     if (hit.material->albedo_texture) {
+      std::cout << "A\n";
+      std::cout << "hit.u: " << hit.u << "\n";
+      std::cout << "hit.v: " << hit.v << "\n";
       base_colour = hit.material->base_color * hit.material->albedo_texture->sample(hit.u, hit.v);
     } else {
       base_colour = Colour(hit.material->base_color.r, hit.material->base_color.g,

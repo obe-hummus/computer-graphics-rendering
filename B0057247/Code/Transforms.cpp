@@ -157,8 +157,10 @@ Mat4 mat4InverseTRS(const std::vector<double>& translation, const std::vector<do
   Mat4 Rinv = makeRotationXYZInv(euler);
   Mat4 Tinv = makeTranslationInv(translation);
 
-  return mat4Multiply(mat4Multiply(Sinv, Rinv), Tinv);
+  // return mat4Multiply(mat4Multiply(Sinv, Rinv), Tinv);
+  return mat4Multiply(Tinv, mat4Multiply(Sinv, Rinv));
 }
+
 Mat3 mat3FromMat4RS(const Mat4& M) {
   // upper-left 3x3
   Mat3 R{};
@@ -181,6 +183,7 @@ Mat3 mat3Multiply(const Mat3& A, const Mat3& B) {
       R.m[i][j] = A.m[i][0] * B.m[0][j] + A.m[i][1] * B.m[1][j] + A.m[i][2] * B.m[2][j];
   return R;
 }
+
 Transform::Transform(const std::vector<double>& translation, const std::vector<double>& euler,
                      const std::vector<double>& scaleVec) {
   // Build M = T * R * S

@@ -90,14 +90,22 @@ bool Cube::intersect(Hit& hit) const {
   hit.distance_along_ray = MathUtils::length(diff);
   hit.the_shape = this;
   hit.material = this->material;
+
+  // set uv of hit object
+  auto [u, v] = hit.the_shape->uv(hit);
+  hit.u = u;
+  hit.v = v;
   return true;
 }
 
 std::pair<double, double> Cube::uv(const Hit& hit) const {
   auto p_local = transformPoint(transform, hit.intersection_point, true);
+
   double x = p_local[0];
   double y = p_local[1];
   double z = p_local[2];
+
+  std::cout << "p_local = (" << x << ", " << y << ", " << z << ")\n";
 
   // use surface normal for determining the face
   auto n_local = transformNormal(transform, hit.surface_normal);

@@ -112,6 +112,11 @@ bool Cylinder::intersect(Hit& hit) const {
   hit.the_shape = this;
   hit.material = this->material;
 
+  // set uv of hit object
+  auto [u, v] = hit.the_shape->uv(hit);
+  hit.u = u;
+  hit.v = v;
+
   return true;
 }
 
