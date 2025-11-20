@@ -93,7 +93,61 @@ bool Cube::intersect(Hit& hit) const {
   return true;
 }
 
-std::pair<double, double> Cube::uv(const Hit& hit) const { return {0.0, 0.0}; };
+std::pair<double, double> Cube::uv(const Hit& hit) const {
+  auto p_local = transformPoint(transform, hit.intersection_point, true);
+  double x = p_local[0];
+  double y = p_local[1];
+  double z = p_local[2];
+
+  // use surface normal for determining the face
+  auto n_local = transformNormal(transform, hit.surface_normal);
+
+  double ax = std::abs(n_local[0]);
+  double ay = std::abs(n_local[1]);
+  double az = std::abs(n_local[2]);
+
+  double u, v;
+  // +X or -X face
+  if (ax > ay && ax > az) {
+    if (n_local[0] > 0) {
+      // +X
+      u = (z + 1.0) * 0.5;
+      v = (y + 1.0) * 0.5;
+    } else {
+      // -X
+      u = 1.0 - (z + 1.0) * 0.5;
+      v = (y + 1.0) * 0.5;
+    }
+  }
+
+  // +Y or -Y face
+  else if (ay > ax && ay > az) {
+    if (n_local[1] > 0) {
+      // +Y (top)
+      u = (x + 1.0) * 0.5;
+      v = 1.0 - (z + 1.0) * 0.5;
+    } else {
+      // -Y (bottom)
+      u = (x + 1.0) * 0.5;
+      v = (z + 1.0) * 0.5;
+    }
+  }
+
+  // +Z or -Z face
+  else {
+    if (n_local[2] > 0) {
+      // +Z (front)
+      u = (x + 1.0) * 0.5;
+      v = (y + 1.0) * 0.5;
+    } else {
+      // -Z (back)
+      u = 1.0 - (x + 1.0) * 0.5;
+      v = (y + 1.0) * 0.5;
+    }
+  }
+
+  return {u, v};
+};
 
 AABB Cube::bounding_box() const {
   AABB box;
