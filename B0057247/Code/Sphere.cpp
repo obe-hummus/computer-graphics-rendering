@@ -56,7 +56,20 @@ bool Sphere::intersect(Hit& hit) const {
   return true;
 }
 
-std::pair<double, double> Sphere::uv(const Hit& hit) const { return {0.0, 0.0}; };
+std::pair<double, double> Sphere::uv(const Hit& hit) const {
+  std::vector<double> p_local = transformPoint(transform, hit.intersection_point, true);
+
+  std::vector<double> p_local_n = MathUtils::normalize(p_local);
+
+  double x = p_local_n[0];
+  double y = p_local_n[1];
+  double z = p_local_n[2];
+
+  double u = 0.5 + (atan2(z, x) / (2 * M_PI));
+  double v = 0.5 - (asin(y) / M_PI);
+
+  return {u, v};
+};
 
 AABB Sphere::bounding_box() const {
   AABB box;
