@@ -76,24 +76,21 @@ void Renderer::render_accelerated() const {
   const int camera_width = scene.camera.resolution_x;
   const int camera_height = scene.camera.resolution_y;
 
-  const int spp = 1;  // samples per pixel
+  const int spp = 4;  // samples per pixel
 
   for (int y = 0; y < camera_height; y++) {
     for (int x = 0; x < camera_width; x++) {
-      // pixel center sampling
-      // const float px = static_cast<float>(x) + 0.5f;
-      // const float py = static_cast<float>(y) + 0.5f;
-
       // do anti-aliasing
       Colour accumulated(0.0, 0.0, 0.0);
 
       // take samples of the pixel
       for (int s = 0; s < spp; s++) {
-        // const float px = static_cast<float>(x) + MathUtils::gen_random_real_in_0_to_1();
-        // const float py = static_cast<float>(y) + MathUtils::gen_random_real_in_0_to_1();
+        const float px = static_cast<float>(x) + MathUtils::gen_random_real_in_0_to_1();
+        const float py = static_cast<float>(y) + MathUtils::gen_random_real_in_0_to_1();
 
-        const float px = static_cast<float>(x) + 0.5f;
-        const float py = static_cast<float>(y) + 0.5f;
+        // pixel center sampling
+        // const float px = static_cast<float>(x) + 0.5f;
+        // const float py = static_cast<float>(y) + 0.5f;
 
         // make a ray from the camera through this pixel
         Ray the_ray = scene.camera.pixel_to_ray(px, py);
