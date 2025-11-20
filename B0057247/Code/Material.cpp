@@ -46,22 +46,18 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
       continue;  // this light does not contribute
 
     // set base color with albedo_texture
-    // Colour base;
+    Colour base_colour;
     if (hit.material->albedo_texture) {
-      base_color = hit.material->albedo_texture->sample(hit.u, hit.v);
-      std::cout << "material has albedo texture, base: ";
-      base_color.print();
+      base_colour = hit.material->base_color * hit.material->albedo_texture->sample(hit.u, hit.v);
     } else {
-      base_color = Colour(hit.material->base_color.r, hit.material->base_color.g,
-                          hit.material->base_color.b);
-      std::cout << "material has NO albedo texture, base: ";
-      base_color.print();
+      base_colour = Colour(hit.material->base_color.r, hit.material->base_color.g,
+                           hit.material->base_color.b);
     };
 
     // diffuse term
     double normal_dot_light_direction =
         std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, light_direction));
-    Colour diffuse = base_color * (kd() * normal_dot_light_direction);
+    Colour diffuse_colour = base_colour * (kd() * normal_dot_light_direction);
 
     // specular
     std::vector<double> half_vector_normalised =
@@ -69,15 +65,15 @@ Colour Material::shade(const Hit& hit, const Scene& scene) {
     double normal_dot_half_vector =
         std::max(0.0, MathUtils::dot(hit_surface_normal_normalised, half_vector_normalised));
     double specular_factor = std::pow(normal_dot_half_vector, shininess);
-    Colour specular = specular_color * (ks() * specular_factor);
+    Colour specular_colour = hit.material->specular_color * (ks() * specular_factor);
 
     // attenuation
     double attenuation = 1.0 / (1.0 + light_distance * light_distance);
 
     // light contribution
     double scaled_radiant_intensity = point_light->radiant_intensity * attenuation;
-    Colour light_contribution = (diffuse + specular) * scaled_radiant_intensity;
-    outgoing_radiance = outgoing_radiance + light_contribution;
+    Colour light_contribution = (diffuse_colour + specular_colour) * scaled_radiant_intensity;
+    outgoing_radiance += light_contribution;
   }
   // add ambient term to soften shadows
   Colour ambient = Colour(0.05, 0.05, 0.05) * kd();

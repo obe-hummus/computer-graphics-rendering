@@ -26,6 +26,10 @@ struct Colour {
 
   inline Colour operator*(double s) const { return {r * s, g * s, b * s}; }
 
+  inline Colour operator*(const Colour& other) const {
+    return {r * other.r, g * other.g, b * other.b};
+  }
+
   inline Colour operator/(double s) const { return Colour(r / s, g / s, b / s); }
 
   inline Colour8 to_8bit() {
