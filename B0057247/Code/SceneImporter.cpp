@@ -239,7 +239,7 @@ Scene load_scene_from_file(const std::string& filename) {
         mat_ior = parse_double(line, file);
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
-      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+      } else if (line.find("\"mat_texture_filename\"") != std::string::npos) {
         mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
@@ -272,7 +272,7 @@ Scene load_scene_from_file(const std::string& filename) {
         mat_ior = parse_double(line, file);
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
-      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+      } else if (line.find("\"mat_texture_filename\"") != std::string::npos) {
         mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
@@ -305,7 +305,7 @@ Scene load_scene_from_file(const std::string& filename) {
         mat_ior = parse_double(line, file);
       } else if (line.find("\"mat_alpha\"") != std::string::npos) {
         mat_alpha = parse_double(line, file);
-      } else if (line.find("\"mat_texture\"") != std::string::npos) {
+      } else if (line.find("\"mat_texture_filename\"") != std::string::npos) {
         mat_texture_filename = parse_string(line, file);
       } else if (line.find("\"mat_model\"") != std::string::npos) {
         mat_model = parse_string(line, file);
@@ -404,10 +404,18 @@ Scene load_scene_from_file(const std::string& filename) {
           mat->texture_filename = mat_texture_filename;
           mat->model = mat_model;
 
+          std::cout << "ds-mat_texture_filename: " << mat_texture_filename << "\n";
+
           // load texture if filename provided
           if (!mat->texture_filename.empty()) {
             std::string full_path = "../Textures/" + mat->texture_filename;
+
+            // std::cout << "ds-full-path: " << full_path << "\n";
+
             mat->albedo_texture = std::make_shared<Texture>(full_path);
+
+            // std::cout << "ds: printing material props\n";
+            mat->print();
           }
 
           // add material to scene

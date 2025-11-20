@@ -86,7 +86,7 @@ void Material::print() const {
             << ", alpha=" << alpha << ", texture_filename=\"" << texture_filename << "\""
             << ", model=\"" << model << "\"";
   if (albedo_texture) {
-    std::cout << "  ";
+    std::cout << ", ";
     albedo_texture->print();
   }
   std::cout << std::endl;
