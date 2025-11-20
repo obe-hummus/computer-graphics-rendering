@@ -108,7 +108,7 @@ std::pair<double, double> Cube::uv(const Hit& hit) const {
   std::cout << "p_local = (" << x << ", " << y << ", " << z << ")\n";
 
   // use surface normal for determining the face
-  auto n_local = transformNormal(transform, hit.surface_normal);
+  auto n_local = transformNormalInverse(transform, hit.surface_normal);
 
   double ax = std::abs(n_local[0]);
   double ay = std::abs(n_local[1]);
