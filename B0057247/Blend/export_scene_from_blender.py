@@ -5,7 +5,6 @@ This script EXPORTS a json file of scene objects from blender.
 import os
 import bpy
 import json
-import numpy as np
 
 
 def camera_data(obj):
@@ -256,23 +255,32 @@ def export_scene_to_json(filepath):
         json.dump(objects_data, f, indent=4)
     print(f"✅ Scene data written to {filepath}")
 
-def save_ppm_ascii(image, filepath):
+def save_ppm_p3(image, filepath):
     # Ensure pixel data is loaded
-    image.pixels[:]  # force load
+    image.pixels[:]  
 
     w, h = image.size
-    pixels = np.array(image.pixels[:])  # RGBA float values 0-1
-    pixels = (pixels.reshape((h, w, 4))[:, :, :3] * 255).astype(np.uint8)
+    pixels = image.pixels[:]  # RGBA floats 0..1
 
-    # Write ASCII PPM (P3)
+    # Open file
     with open(filepath, "w") as f:
+        # Header
         f.write("P3\n")
         f.write(f"{w} {h}\n")
         f.write("255\n")
-        for y in range(h):
-            row = pixels[y]
-            line = " ".join(" ".join(map(str, rgb)) for rgb in row)
-            f.write(line + "\n")
+
+        # Write each pixel: R G B as ints 0–255
+        # Blender stores pixels row-major, top-to-bottom.
+        # PPM wants top-to-bottom too, so no flip needed.
+        idx = 0
+        for _y in range(h):
+            for _x in range(w):
+                r = int(pixels[idx]     * 255)
+                g = int(pixels[idx + 1] * 255)
+                b = int(pixels[idx + 2] * 255)
+                idx += 4  # skip RGBA
+
+                f.write(f"{r} {g} {b}\n")
 
 # ---- main execution ----
 if __name__ == "__main__":
