@@ -93,6 +93,8 @@ bool Cube::intersect(Hit& hit) const {
   return true;
 }
 
+std::pair<double, double> Cube::uv(const Hit& hit) const { return {0.0, 0.0}; };
+
 AABB Cube::bounding_box() const {
   AABB box;
 

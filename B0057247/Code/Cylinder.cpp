@@ -115,6 +115,8 @@ bool Cylinder::intersect(Hit& hit) const {
   return true;
 }
 
+std::pair<double, double> Cylinder::uv(const Hit& hit) const { return {0.0, 0.0}; };
+
 AABB Cylinder::bounding_box() const {
   AABB box;
 

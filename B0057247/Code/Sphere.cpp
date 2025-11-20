@@ -56,6 +56,8 @@ bool Sphere::intersect(Hit& hit) const {
   return true;
 }
 
+std::pair<double, double> Sphere::uv(const Hit& hit) const { return {0.0, 0.0}; };
+
 AABB Sphere::bounding_box() const {
   AABB box;
 

@@ -12,6 +12,8 @@ class Cube : public Shape {
 
   virtual bool intersect(Hit& hit) const override;
 
+  virtual std::pair<double, double> uv(const Hit& hit) const override;
+
   virtual AABB bounding_box() const override;
 
   void print() const override;
