@@ -221,7 +221,7 @@ def material_data(mat):
             src_path = bpy.path.abspath(img.filepath)
             filename_wo_ext = os.path.splitext(os.path.basename(src_path))[0]
             dst_path = os.path.join(export_dir, f"{filename_wo_ext}.ppm")
-            save_ppm_ascii(img, dst_path)
+            save_ppm_p3(img, dst_path)
             print(f"Exported texture as ASCII PPM: {dst_path}")
             mat_info["mat_texture_filename"] = os.path.basename(dst_path)
 
