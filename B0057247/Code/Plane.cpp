@@ -62,6 +62,13 @@ bool Plane::intersect(Hit& hit) const {
   return true;
 }
 
+std::pair<double, double> Plane::uv(const Hit& hit) const {
+  std::vector<double> point_local = transformPoint(transform, hit.intersection_point, true);
+  double u = point_local[0];
+  double v = point_local[2];
+  return {u, v};
+};
+
 AABB Plane::bounding_box() const {
   AABB box;
 
