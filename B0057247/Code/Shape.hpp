@@ -30,6 +30,8 @@ class Shape {
 
   virtual bool intersect(Hit& hit) const = 0;
 
+  virtual std::pair<double, double> uv(const Hit&) const = 0;
+
   virtual AABB bounding_box() const = 0;
 
   virtual void print() const = 0;
