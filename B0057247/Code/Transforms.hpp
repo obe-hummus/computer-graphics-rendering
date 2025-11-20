@@ -16,6 +16,7 @@ struct Transform {
   Mat4 M;      // local -> world  (T * R * S)
   Mat4 M_inv;  // world -> local  (S^-1 * R^T * T^-1)
   Mat3 N;      // normal matrix   (R * S^-1)
+  Mat3 N_inv;  // S * R^T
 
   Transform() {}
   Transform(const std::vector<double>& translation, const std::vector<double>& rotationEuler,
@@ -29,6 +30,8 @@ std::vector<double> transformDirection(const Transform& tr, const std::vector<do
                                        bool toLocal);
 
 std::vector<double> transformNormal(const Transform& tr, const std::vector<double>& n);
+
+std::vector<double> transformNormalInverse(const Transform& tr, const std::vector<double>& n);
 
 // --- Matrix operations ---
 Mat4 mat4Multiply(const Mat4& A, const Mat4& B);

@@ -157,8 +157,8 @@ Mat4 mat4InverseTRS(const std::vector<double>& translation, const std::vector<do
   Mat4 Rinv = makeRotationXYZInv(euler);
   Mat4 Tinv = makeTranslationInv(translation);
 
-  // return mat4Multiply(mat4Multiply(Sinv, Rinv), Tinv);
-  return mat4Multiply(Tinv, mat4Multiply(Sinv, Rinv));
+  return mat4Multiply(mat4Multiply(Sinv, Rinv), Tinv);
+  // return mat4Multiply(Tinv, mat4Multiply(Sinv, Rinv));
 }
 
 Mat3 mat3FromMat4RS(const Mat4& M) {
@@ -217,6 +217,12 @@ Transform::Transform(const std::vector<double>& translation, const std::vector<d
               std::array<double, 3>{0, 0, sz}};
 
   N = mat3Multiply(R3, S_inv3);
+
+  Mat3 S3{};
+  S3.m = {{{{scaleVec[0], 0, 0}}, {{0, scaleVec[1], 0}}, {{0, 0, scaleVec[2]}}}};
+
+  Mat3 R3_T = mat3Transpose(R3);
+  N_inv = mat3Multiply(S3, R3_T);
 }
 
 std::vector<double> transformPoint(const Transform& tr, const std::vector<double>& p,
@@ -233,4 +239,9 @@ std::vector<double> transformNormal(const Transform& tr, const std::vector<doubl
   // Apply N then normalize
   auto nw = mat3MultiplyVec(tr.N, n);
   return MathUtils::normalize(nw);
+}
+
+std::vector<double> transformNormalInverse(const Transform& tr, const std::vector<double>& n) {
+  auto nl = mat3MultiplyVec(tr.N_inv, n);
+  return MathUtils::normalize(nl);
 }
