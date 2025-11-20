@@ -22,6 +22,11 @@ void Hit::print() const {
   } else {
     std::cout << " intersection_point: (unset)";
   }
+  if (material && material->albedo_texture) {
+    std::cout << " uv=(" << u << ", " << v << ")";
+  } else {
+    std::cout << " uv=(unset)";
+  };
   std::cout << " distance_along_ray: " << distance_along_ray << "\n";
   if (material != nullptr) {
     material->print();
