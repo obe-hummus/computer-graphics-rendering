@@ -2,9 +2,11 @@
 This script EXPORTS a json file of scene objects from blender.
 """
 
+import os
 import bpy
 import json
-import os
+import numpy as np
+
 
 def camera_data(obj):
     if obj.type != 'CAMERA':
@@ -257,6 +259,24 @@ def export_scene_to_json(filepath):
     with open(filepath, 'w', encoding='utf-8') as f:
         json.dump(objects_data, f, indent=4)
     print(f"✅ Scene data written to {filepath}")
+
+def save_ppm_ascii(image, filepath):
+    # Ensure pixel data is loaded
+    image.pixels[:]  # force load
+
+    w, h = image.size
+    pixels = np.array(image.pixels[:])  # RGBA float values 0-1
+    pixels = (pixels.reshape((h, w, 4))[:, :, :3] * 255).astype(np.uint8)
+
+    # Write ASCII PPM (P3)
+    with open(filepath, "w") as f:
+        f.write("P3\n")
+        f.write(f"{w} {h}\n")
+        f.write("255\n")
+        for y in range(h):
+            row = pixels[y]
+            line = " ".join(" ".join(map(str, rgb)) for rgb in row)
+            f.write(line + "\n")
 
 # ---- main execution ----
 if __name__ == "__main__":
