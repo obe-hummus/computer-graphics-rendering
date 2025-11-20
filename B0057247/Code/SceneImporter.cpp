@@ -405,8 +405,6 @@ Scene load_scene_from_file(const std::string& filename) {
           mat->texture_filename = mat_texture_filename;
           mat->model = mat_model;
 
-          std::cout << "ds-mat_texture_filename: " << mat_texture_filename << "\n";
-
           // load texture if filename provided
           if (!mat->texture_filename.empty()) {
             std::string full_path = "../Textures/" + mat->texture_filename;
