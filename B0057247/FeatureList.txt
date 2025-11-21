@@ -3,3 +3,6 @@
 3. Image read and write.
 4. Ray intersection.
 5. Acceleration.
+6. Whitted-style raytracing
+7. Antialiasing
+8. Textures

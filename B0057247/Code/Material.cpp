@@ -27,7 +27,6 @@ Material::Material(const std::string& name_, const Colour& base_color_,
 }
 
 Colour Material::shade(const Hit& hit, const Scene& scene) {
-  // std::vector<double> outgoing_radiance = {0.0, 0.0, 0.0};
   Colour outgoing_radiance = {0.0, 0.0, 0.0};
   std::vector<double> view_direction =
       MathUtils::normalize(MathUtils::scale(hit.the_ray.direction, -1.0));
